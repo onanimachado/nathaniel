@@ -10,6 +10,7 @@
 .media { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 100%); mask-image: linear-gradient(180deg, #000 52%, transparent 100%); }
 .paint { position: absolute; inset: 0; background: linear-gradient(180deg, var(--pink) 59%, var(--beige) 100%); }
 .video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* o vídeo aparece suave quando já roda liso (até lá fica a capa/poster) */
 /* Banho de rosa e azul por cima do vídeo, para o logo colorido continuar dentro da paleta */
 .tint { position: absolute; inset: 0; background: linear-gradient(180deg, var(--pink), var(--blue)); mix-blend-mode: color; opacity: 0.55; }
 .center { width: min(62vw, 560px, 62svh); padding-block: clamp(32px, 6vh, 64px); }

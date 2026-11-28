@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { hero } from "@/content/site";
 import type { Dict } from "@/lib/i18n";
 import s from "./Hero.module.css";
@@ -12,6 +12,20 @@ import s from "./Hero.module.css";
  */
 export default function Hero({ t }: { t: Dict }) {
   const logo = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+
+  /* O vídeo só começa quando já tem o bastante carregado para rodar liso; até lá fica a capa (poster).
+     Assim a abertura não engasga enquanto o resto da página ainda está carregando. */
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    const start = () => {
+      v.play().catch(() => {});
+    };
+    if (v.readyState >= 4) start();
+    else v.addEventListener("canplaythrough", start, { once: true });
+    return () => v.removeEventListener("canplaythrough", start);
+  }, []);
 
   function onMove(e: React.PointerEvent<HTMLElement>) {
     if (!logo.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -27,11 +41,11 @@ export default function Hero({ t }: { t: Dict }) {
       <div className={s.media} aria-hidden="true">
         <div className={s.paint} />
         {hero.video && (
-          <video className={s.video} autoPlay muted loop playsInline preload="auto" poster={hero.poster ?? undefined}>
+          <video ref={video} className={s.video} muted loop playsInline preload="auto" poster={hero.poster ?? undefined}>
             <source src={hero.video} type="video/mp4" />
           </video>
         )}
-        {hero.video && <div className={s.tint} />}
+        {/* o banho rosa e azul já vem gravado no vídeo (mais leve que misturar cor por cima a cada quadro) */}
       </div>
       <h1 id="hero-title" className="sr-only">{t.hero.title}</h1>
       <div className={s.center} data-parallax="40">

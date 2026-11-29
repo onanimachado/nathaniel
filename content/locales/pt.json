@@ -130,23 +130,28 @@
     "intro": "O que vem por aí na Muito Bala.",
     "items": [
       {
-        "kicker": "Lagunitas apresenta",
-        "title": "Muito Bala Sessions com Miguel Veleda",
-        "date": "23 JAN 27",
-        "cta": "Assistir",
-        "meta": "Produção Musical"
+        "title": "Muito Bala Sessions",
+        "meta": "Zaka",
+        "date": "FEV 27",
+        "cta": "Assistir"
       },
       {
-        "title": "Making of Planeta Atlântida 2027",
-        "date": "13 FEV 27",
-        "cta": "Assistir",
-        "meta": "Produção Cinematográfica"
+        "title": "Lucas Stegmann",
+        "meta": "Direção Criativa e Marca",
+        "date": "MAR 27",
+        "cta": "Comprar ingresso"
       },
       {
-        "title": "Workshop com Lucas Stegmann",
-        "date": "06 MAR 27",
-        "cta": "Comprar ingresso",
-        "meta": "Workshop"
+        "title": "Summit Muito Bala",
+        "meta": "100% Audiovisual",
+        "date": "MAI 27",
+        "cta": "Comprar ingresso"
+      },
+      {
+        "title": "Muito Bala Festival",
+        "meta": "Bandas Locais",
+        "date": "JUL 27",
+        "cta": "Comprar ingresso"
       }
     ],
     "soon": "Em breve"

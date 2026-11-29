@@ -130,23 +130,28 @@
     "intro": "What's coming up at Muito Bala.",
     "items": [
       {
-        "kicker": "Lagunitas presents",
-        "title": "Muito Bala Sessions with Miguel Veleda",
-        "date": "JAN 23 27",
-        "cta": "Watch",
-        "meta": "Music Production"
+        "title": "Muito Bala Sessions",
+        "meta": "Zaka",
+        "date": "FEB 27",
+        "cta": "Watch"
       },
       {
-        "title": "Planeta Atlântida 2027 Making Of",
-        "date": "FEB 13 27",
-        "cta": "Watch",
-        "meta": "Film Production"
+        "title": "Lucas Stegmann",
+        "meta": "Creative Direction and Brand",
+        "date": "MAR 27",
+        "cta": "Get tickets"
       },
       {
-        "title": "Workshop with Lucas Stegmann",
-        "date": "MAR 06 27",
-        "cta": "Get tickets",
-        "meta": "Workshop"
+        "title": "Summit Muito Bala",
+        "meta": "100% Audiovisual",
+        "date": "MAY 27",
+        "cta": "Get tickets"
+      },
+      {
+        "title": "Muito Bala Festival",
+        "meta": "Local Bands",
+        "date": "JUL 27",
+        "cta": "Get tickets"
       }
     ],
     "soon": "Coming soon"

@@ -39,12 +39,13 @@ export const figs = [
   { fig: 7, image: "/miv/jardim.jpg" },
 ];
 
-// Agenda da "Previsão do tempo" [nov/2026], na ordem pedida pelo Nani. Datas fictícias de 2027 (texto da data em
+// Agenda da "Previsão do tempo" [nov/2026], programação 2027 enviada pelo Nani (só o mês) (texto da data em
 // guide.items.<n>.date). "href": link para assistir ou comprar ingresso; enquanto for null, o botão mostra "Em breve".
 export const works = [
-  { date: "2027-01-23", pill: "blue", href: null as string | null },   // Lagunitas apresenta: Muito Bala Sessions com Miguel Veleda (assistir)
-  { date: "2027-02-13", pill: "yellow", href: null as string | null }, // Making of Planeta Atlântida 2027 (assistir)
-  { date: "2027-03-06", pill: "white", href: null as string | null },  // Workshop com Lucas Stegmann (ingresso)
+  { date: "2027-02", pill: "blue", href: null as string | null },   // Muito Bala Sessions: Zaka (assistir)
+  { date: "2027-03", pill: "white", href: null as string | null },  // Lucas Stegmann: Direção Criativa e Marca (ingresso)
+  { date: "2027-05", pill: "yellow", href: null as string | null }, // Summit Muito Bala: 100% Audiovisual (ingresso)
+  { date: "2027-07", pill: "blue", href: null as string | null },   // Muito Bala Festival: Bandas Locais (ingresso)
 ];
 
 /*

@@ -2,7 +2,7 @@
  * Faixa de marcas: as 13 numa fila só (cada célula = 1/13 da largura), logos reduzidos na
  * mesma proporção. Abaixo de 1000px a fila continua, com marcas maiores e andando mais rápido.
  */
-.clients { background: var(--beige); padding-block: clamp(40px, 5.5vw, 80px); }
+.clients { background: var(--beige); padding-block: clamp(40px, 5.5vw, 80px) clamp(12px, 1.5vw, 24px); }
 .viewport { overflow: hidden; user-select: none; --vpw: 100vw; }
 .track { display: flex; width: max-content; will-change: transform; }
 .list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }

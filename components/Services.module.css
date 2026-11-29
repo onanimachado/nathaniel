@@ -2,10 +2,10 @@
  * Fila de cupons enxutos, lado a lado. No desktop cabem os quatro; abaixo de 1100px
  * a fila desliza para o lado. O nome do serviço é o destaque de cada cupom.
  */
-.services { background: var(--beige); padding-block: clamp(56px, 6vw, 110px); }
+.services { background: var(--white); padding-block: clamp(56px, 6vw, 110px); }
 .head h2 { font-size: clamp(40px, 5vw, 84px); }
 .sheet { position: relative; border: 1.5px dashed var(--black); background: color-mix(in srgb, var(--blue) 35%, var(--white)); }
-.scissors { position: absolute; z-index: 2; top: -0.75em; left: 18px; font-size: 22px; line-height: 1; background: var(--beige); padding-inline: 4px; transform: rotate(180deg); }
+.scissors { position: absolute; z-index: 2; top: -0.75em; left: 18px; font-size: 22px; line-height: 1; background: var(--white); padding-inline: 4px; transform: rotate(180deg); }
 .row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cell { display: flex; padding: clamp(10px, 1vw, 14px); border-right: 1.5px dashed var(--black); }
 .cell:last-child { border-right: 0; }

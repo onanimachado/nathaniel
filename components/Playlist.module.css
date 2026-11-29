@@ -1,4 +1,4 @@
-.playlist { background: var(--beige); padding-block: clamp(56px, 6vw, 110px); }
+.playlist { background: var(--pink); padding-block: clamp(56px, 6vw, 110px); }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 90px); align-items: center; }
 .text { display: grid; gap: 18px; justify-items: start; max-width: 44ch; }
 /* Título na fonte de subtítulos (substituta da Avant Garde), em caixa alta e apertado, a pedido do Nani */

@@ -88,7 +88,7 @@ export default function Shore() {
             const lift = (ripple - 0.5) * 38 * depth;
             r += lift; g += lift; b += lift;
             // o que se vê através da água rasa é areia, não a página: água sempre sobre areia
-            const sg = (T(X * 3.3 + 51, (y / SCALE) * 3.3) - 0.5) * 8;
+            const sg = (T(X * 3.3 + 51, (y / SCALE) * 3.3) - 0.5) * 22;
             r = lerp(sand[0] + sg, r, a); g = lerp(sand[1] + sg, g, a); b = lerp(sand[2] + sg, b, a);
             a = 1;
             const n = T(X * 1.6 - drift * 0.6, (y / SCALE) * 1.6 + t * 6);
@@ -110,7 +110,7 @@ export default function Shore() {
             // Fica sólida logo abaixo da beira e some aos poucos até o fim da faixa.
             const below = -dist, sandW = SH * 0.3;
             const sa = below < sandW ? 1 : Math.max(0, 1 - (below - sandW) / Math.max(1, H - edge - sandW));
-            const grain = (T(X * 3.3 + 51, (y / SCALE) * 3.3) - 0.5) * 8;
+            const grain = (T(X * 3.3 + 51, (y / SCALE) * 3.3) - 0.5) * 22;
             r = sand[0] + grain; g = sand[1] + grain; b = sand[2] + grain; a = sa * sa * (3 - 2 * sa);
             const w = wet[x] - y;
             if (w > 0) {

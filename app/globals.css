@@ -151,3 +151,10 @@ main img:not([src*="/clientes/"]):not([src*="/brand/"]), main video { filter: sa
 /* Fundo em degradê com a rolagem (components/Motion.tsx): com a classe bg-flow, as seções
    marcadas com data-bg ficam transparentes e quem pinta é o fundo da página. */
 html.bg-flow [data-bg] { background: transparent !important; }
+
+/* [nov/2026] O site inteiro é a areia da praia (pedido do Nani): fundo bege com grãos claros e escuros,
+   o mesmo bege da areia que a onda do cabeçalho (Shore.tsx) desenha, para os dois emendarem sem costura. */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 2.2 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}

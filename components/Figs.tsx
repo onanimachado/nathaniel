@@ -27,7 +27,7 @@ export default function Figs({ t }: { t: Dict }) {
     );
   });
   return (
-    <section className={s.figs} data-bg="white" id="portfolio" aria-labelledby="figs-title">
+    <section className={s.figs} data-bg="beige" id="portfolio" aria-labelledby="figs-title">
       <div className="wrap">
         <div className="head2">
           <h2 className="serif" id="figs-title">{t.figs.title}</h2>

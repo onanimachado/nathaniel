@@ -5,7 +5,7 @@ import s from "./Guide.module.css";
 /* "Previsão do tempo" (antes "Grade de programação"): a agenda, com data, evento e botão para assistir ou comprar ingresso. Item "Agenda" do menu leva aqui. */
 export default function Guide({ t }: { t: Dict }) {
   return (
-    <section className={s.guide} data-bg="pink" id="agenda" aria-labelledby="guide-title">
+    <section className={s.guide} data-bg="beige" id="agenda" aria-labelledby="guide-title">
       <div className="wrap">
         <div className="head2">
           <h2 className="serif" id="guide-title">{t.guide.title}</h2>

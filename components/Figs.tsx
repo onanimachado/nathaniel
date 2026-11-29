@@ -31,7 +31,7 @@ export default function Figs({ t }: { t: Dict }) {
       <div className="wrap">
         <div className="head2">
           <h2 className="serif" id="figs-title">{t.figs.title}</h2>
-          <p>{t.figs.intro}</p>
+          <p><a className={s.mail} href={`mailto:${t.figs.intro}`}>{t.figs.intro}</a></p>
         </div>
       </div>
       <Loop className={s.loop} trackClassName={s.track}>{cards}</Loop>

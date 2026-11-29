@@ -14,3 +14,5 @@
 .body h3 { font-family: var(--f-title); font-weight: 400; font-size: clamp(26px, 2.2vw, 36px); line-height: 0.98; margin: 0; }
 .body p { margin: 0; font-size: 15px; line-height: 1.5; }
 @media (max-width: 860px) { .fig { width: 78vw; } }
+.mail { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mail:hover { text-decoration-thickness: 2px; }

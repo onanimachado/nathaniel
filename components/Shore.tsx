@@ -61,22 +61,27 @@ export default function Shore() {
       const d = img.data;
       const scroll = Math.min(1, window.scrollY / 900);
       const swash = 0.5 - 0.5 * Math.cos((t / 6) * Math.PI * 2) * (0.85 + 0.15 * Math.sin(t * 0.7));
-      const SH = H - navH;
-      const reach = navH + SH * (0.16 + 0.32 * swash + 0.22 * scroll);
+            // tudo em pixels de tela (P), não em proporção da faixa: a beirinha é pequena, mas a oscilação precisa de amplitude
+      const P = SCALE;
+      const reach = navH + P * (3 + 7 * swash + 4 * scroll);
       const retreating = Math.sin((t / 6) * Math.PI * 2) < 0;
       const drift = t * 9;
       for (let x = 0; x < W; x++) {
         const X = x / SCALE;
-        const lobe = Math.abs(Math.sin(X / (55 + 35 * L(X / 300 + 5)) + 2 * L(X / 140)));
-        const edge = Math.max(navH + 4, reach + SH * 0.1 * Math.sin(X / 260 + t * 0.35) + SH * 0.05 * Math.sin(X / 113 - t * 0.5) + SH * 0.08 * lobe + SH * 0.04 * (L(X / 14 + t * 0.4) - 0.5));
+        // línguas de espuma espaçadas: trechos quase retos e, de vez em quando, uma língua comprida avançando,
+        // com períodos irregulares e cada uma respirando no seu tempo (orgânico, como nas fotos de referência)
+        const s1 = 0.5 + 0.5 * Math.sin(X / (170 + 90 * L(X / 900 + 3)) + 3 * L(X / 600) + t * 0.22);
+        const s2 = 0.5 + 0.5 * Math.sin(X / (95 + 40 * L(X / 500 + 11)) - t * 0.31 + 1.7);
+        const tongue = Math.pow(s1, 4) * 26 + Math.pow(s2, 6) * 12 * (0.6 + 0.4 * Math.sin(t * 0.5 + X / 400));
+        const edge = Math.max(navH + P, reach + P * (tongue + 2.2 * (L(X / 11 + t * 0.4) - 0.5) + 1.5 * Math.sin(X / 37 + t)));
         if (edge > wet[x]) wet[x] = edge; else wet[x] -= retreating ? 0.05 : 0.015;
-        const rimW = (3 + 4 * L(X / 6 + 40)) * SCALE * 1.4;
-        const laceW = SH * (0.16 + 0.12 * L(X / 30 + 9));
+        const rimW = P * (2.5 + 3 * L(X / 6 + 40));
+        const laceW = P * (9 + 10 * L(X / 30 + 9));
         for (let y = 0; y < H; y++) {
           const i = (y * W + x) * 4, dist = edge - y;
           let r = 0, g = 0, b = 0, a = 0;
           if (dist > 0) {
-            const depth = Math.min(0.85, dist / (SH * 0.9 + navH * 0.6));
+            const depth = Math.min(0.85, dist / (P * 30 + navH * 0.6));
             const k = 1 - y / H;
             if (depth < 0.5) { const q = depth * 2; r = lerp(shallow[0], mid[0], q); g = lerp(shallow[1], mid[1], q); b = lerp(shallow[2], mid[2], q); }
             else { const q = (depth - 0.5) * 2 * (0.5 + 0.5 * k); r = lerp(mid[0], deep[0], q); g = lerp(mid[1], deep[1], q); b = lerp(mid[2], deep[2], q); }
@@ -97,7 +102,7 @@ export default function Shore() {
               if (n > 0.7 - 0.2 * fade) f = Math.max(f, 0.6 * fade);
             }
             const patch = T(X * 0.7 + drift * 0.3 + 90, (y / SCALE) * 0.9 - t * 9);
-            const far = Math.max(0, 1 - dist / (SH * 0.45));
+            const far = Math.max(0, 1 - dist / (P * 26));
             f = Math.max(f, Math.min(1, Math.max(0, (patch - 0.66) * 6)) * far * 0.85);
             r = lerp(r, foam[0], f); g = lerp(g, foam[1], f); b = lerp(b, foam[2], f);
             a = Math.max(a, f * 0.98);
@@ -108,7 +113,10 @@ export default function Shore() {
               r = wetSand[0]; g = wetSand[1]; b = wetSand[2];
               if (T(X * 2.2, (y / SCALE) * 2.2) > 0.78) { r += 30; g += 30; b += 30; }
             }
-            if (dist > -10 && T(X * 3.1 + 17, (y / SCALE) * 3.1) > 0.83) { r = foam[0]; g = foam[1]; b = foam[2]; a = Math.max(a, 0.55 * (1 + dist / 10)); }
+            // sombra da espuma sobre a página, logo além da beira: dá volume à onda
+            const sh = -dist / (P * 11);
+            if (sh < 1) { const k = (1 - sh) * (1 - sh) * 0.5; r = lerp(r, 18, k / Math.max(a + k, 1e-3)); g = lerp(g, 44, k / Math.max(a + k, 1e-3)); b = lerp(b, 52, k / Math.max(a + k, 1e-3)); a = Math.min(1, a + k); }
+            if (dist > -P * 5 && T(X * 3.1 + 17, (y / SCALE) * 3.1) > 0.85) { r = foam[0]; g = foam[1]; b = foam[2]; a = Math.max(a, 0.5 * (1 + dist / (P * 5))); }
           }
           d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = a * 255;
         }

@@ -4,6 +4,7 @@ import { homeAnchor, localeInfo, locales, pagePath, pathFor, type Dict, type Loc
 import NavMenu from "./NavMenu";
 import Ticker from "./Ticker";
 import NavPlayer from "./NavPlayer";
+import Shore from "./Shore";
 import s from "./Nav.module.css";
 
 /* Entrada de login: link quando o endereço existir; enquanto não, botão que avisa "Em breve". */
@@ -26,6 +27,7 @@ export default function Nav({ t, locale, slug }: { t: Dict; locale: Locale; slug
   ];
   return (
     <header className={s.nav}>
+      <Shore />
       <div className={`wrap ${s.inner}`}>
         <div className={s.left}>
           <a href={pathFor(locale)} aria-label={t.nav.homeLabel}>

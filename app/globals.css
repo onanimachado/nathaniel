@@ -57,7 +57,7 @@ p { margin: 0; }
 body::after {
   content: "";
   position: fixed;
-  inset: -50%;
+  inset: 0; /* grão parado: do tamanho da tela (antes 4x maior, para o tremido), bem mais leve */
   z-index: 100;
   pointer-events: none;
   opacity: var(--grain, 0.16);

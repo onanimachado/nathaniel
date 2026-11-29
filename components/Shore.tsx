@@ -3,6 +3,9 @@
 import { useEffect, useRef } from "react";
 import s from "./Shore.module.css";
 
+/* Vai e vem da onda (6 s, com respiro irregular), no relógio da página: o som do mar usa o mesmo ritmo. */
+export const swashAt = (t: number) => 0.5 - 0.5 * Math.cos((t / 6) * Math.PI * 2) * (0.85 + 0.15 * Math.sin(t * 0.7));
+
 /*
  * O mar do cabeçalho [nov/2026, aprovado pelo Nani]: a água ocupa o menu inteiro e, logo abaixo dele,
  * a espuma lambe a página como uma beira de praia, deixando areia molhada quando volta.
@@ -10,13 +13,16 @@ import s from "./Shore.module.css";
  * em resolução reduzida (mais leve), a ~30 quadros por segundo e só com a aba visível.
  * A onda vai e volta a cada 6 s e a maré sobe um pouco com a rolagem. Com "reduzir movimento", fica parada.
  */
-export default function Shore() {
+/* variant "header": mar no menu, beirinha abaixo dele. "screen": a tela inteira (abertura "Em breve"), a onda passa por cima do texto. */
+export default function Shore({ variant = "header" }: { variant?: "header" | "screen" }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const cv = ref.current;
     const header = cv?.parentElement;
     if (!cv || !header) return;
+    const screen = variant === "screen";
+    const M = screen ? 3 : 1; // multiplicador das medidas da espuma na tela cheia
     const ctx = cv.getContext("2d");
     if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,7 +46,7 @@ export default function Shore() {
     for (let i = 0; i < 1024; i++) line[i] = vnoise(i * 0.25, 7, 8) * 0.6 + vnoise(i, 31, 8) * 0.4;
     const L = (x: number) => { const i = Math.floor(x), f = x - i; return lerp(line[i & 1023], line[(i + 1) & 1023], sm(f)); };
 
-    const SCALE = window.matchMedia("(max-width: 700px)").matches ? 0.65 : 0.7; // resolução reduzida: o canvas amplia suave
+    const SCALE = screen ? (window.matchMedia("(max-width: 700px)").matches ? 0.5 : 0.38) : window.matchMedia("(max-width: 700px)").matches ? 0.65 : 0.7; // resolução reduzida: o canvas amplia suave
     let W = 1, H = 1, navH = 0;
     let img = ctx.createImageData(1, 1);
     let wet = new Float32Array(1);
@@ -48,7 +54,7 @@ export default function Shore() {
       const r = cv.getBoundingClientRect();
       W = Math.max(1, Math.round(r.width * SCALE));
       H = Math.max(1, Math.round(r.height * SCALE));
-      navH = header.getBoundingClientRect().height * SCALE;
+      navH = screen ? 0 : header.getBoundingClientRect().height * SCALE;
       cv.width = W; cv.height = H;
       img = ctx.createImageData(W, H);
       wet = new Float32Array(W);
@@ -60,10 +66,11 @@ export default function Shore() {
     const draw = (t: number) => {
       const d = img.data;
       const scroll = Math.min(1, window.scrollY / 900);
-      const swash = 0.5 - 0.5 * Math.cos((t / 6) * Math.PI * 2) * (0.85 + 0.15 * Math.sin(t * 0.7));
+      const swash = swashAt(t);
+      d.fill(0);
             // tudo em pixels de tela (P), não em proporção da faixa: a beirinha é pequena, mas a oscilação precisa de amplitude
       const P = SCALE;
-      const reach = navH + P * (3 + 7 * swash + 4 * scroll);
+      const reach = screen ? H * (0.04 + 0.66 * swash) : navH + P * (3 + 7 * swash + 4 * scroll);
       const retreating = Math.sin((t / 6) * Math.PI * 2) < 0;
       const drift = t * 9;
       for (let x = 0; x < W; x++) {
@@ -73,15 +80,16 @@ export default function Shore() {
         const s1 = 0.5 + 0.5 * Math.sin(X / (170 + 90 * L(X / 900 + 3)) + 3 * L(X / 600) + t * 0.22);
         const s2 = 0.5 + 0.5 * Math.sin(X / (95 + 40 * L(X / 500 + 11)) - t * 0.31 + 1.7);
         const tongue = Math.pow(s1, 4) * 26 + Math.pow(s2, 6) * 12 * (0.6 + 0.4 * Math.sin(t * 0.5 + X / 400));
-        const edge = Math.max(navH + P, reach + P * (tongue + 2.2 * (L(X / 11 + t * 0.4) - 0.5) + 1.5 * Math.sin(X / 37 + t)));
-        if (edge > wet[x]) wet[x] = edge; else wet[x] -= retreating ? 0.05 : 0.015;
-        const rimW = P * (2.5 + 3 * L(X / 6 + 40));
-        const laceW = P * (9 + 10 * L(X / 30 + 9));
-        for (let y = 0; y < H; y++) {
+        const edge = Math.max(navH + P, reach + P * M * (tongue + 2.2 * (L(X / 11 + t * 0.4) - 0.5) + 1.5 * Math.sin(X / 37 + t)));
+        if (edge > wet[x]) wet[x] = edge; else wet[x] -= (retreating ? 0.05 : 0.015) * (screen ? 4 : 1);
+        const rimW = P * M * (2.5 + 3 * L(X / 6 + 40));
+        const laceW = P * M * (9 + 10 * L(X / 30 + 9));
+        const yEnd = Math.min(H, Math.max(edge, wet[x]) + P * M * 12);
+        for (let y = 0; y < yEnd; y++) {
           const i = (y * W + x) * 4, dist = edge - y;
           let r = 0, g = 0, b = 0, a = 0;
           if (dist > 0) {
-            const depth = Math.min(0.85, dist / (P * 30 + navH * 0.6));
+            const depth = Math.min(0.85, dist / (P * 30 * M * (screen ? 2 : 1) + navH * 0.6));
             const k = 1 - y / H;
             if (depth < 0.5) { const q = depth * 2; r = lerp(shallow[0], mid[0], q); g = lerp(shallow[1], mid[1], q); b = lerp(shallow[2], mid[2], q); }
             else { const q = (depth - 0.5) * 2 * (0.5 + 0.5 * k); r = lerp(mid[0], deep[0], q); g = lerp(mid[1], deep[1], q); b = lerp(mid[2], deep[2], q); }
@@ -102,7 +110,7 @@ export default function Shore() {
               if (n > 0.7 - 0.2 * fade) f = Math.max(f, 0.6 * fade);
             }
             const patch = T(X * 0.7 + drift * 0.3 + 90, (y / SCALE) * 0.9 - t * 9);
-            const far = Math.max(0, 1 - dist / (P * 26));
+            const far = Math.max(0, 1 - dist / (P * 26 * M));
             f = Math.max(f, Math.min(1, Math.max(0, (patch - 0.66) * 6)) * far * 0.85);
             r = lerp(r, foam[0], f); g = lerp(g, foam[1], f); b = lerp(b, foam[2], f);
             a = Math.max(a, f * 0.98);
@@ -114,9 +122,9 @@ export default function Shore() {
               if (T(X * 2.2, (y / SCALE) * 2.2) > 0.78) { r += 30; g += 30; b += 30; }
             }
             // sombra da espuma sobre a página, logo além da beira: dá volume à onda
-            const sh = -dist / (P * 11);
+            const sh = -dist / (P * 11 * M);
             if (sh < 1) { const k = (1 - sh) * (1 - sh) * 0.5; r = lerp(r, 18, k / Math.max(a + k, 1e-3)); g = lerp(g, 44, k / Math.max(a + k, 1e-3)); b = lerp(b, 52, k / Math.max(a + k, 1e-3)); a = Math.min(1, a + k); }
-            if (dist > -P * 5 && T(X * 3.1 + 17, (y / SCALE) * 3.1) > 0.85) { r = foam[0]; g = foam[1]; b = foam[2]; a = Math.max(a, 0.5 * (1 + dist / (P * 5))); }
+            if (dist > -P * 5 * M && T(X * 3.1 + 17, (y / SCALE) * 3.1) > 0.85) { r = foam[0]; g = foam[1]; b = foam[2]; a = Math.max(a, 0.5 * (1 + dist / (P * 5 * M))); }
           }
           d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = a * 255;
         }
@@ -126,14 +134,13 @@ export default function Shore() {
 
     let raf = 0, last = 0, fps = 24, slow = 0;
     const tStill = 2;
-    const t0 = performance.now();
     // aparelho lento (desenho passando de 10 ms): a onda passa a 12 quadros por segundo, para não travar o vídeo
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (document.hidden || now - last < 1000 / fps) return;
       last = now;
       const a = performance.now();
-      draw((now - t0) / 1000);
+      draw(now / 1000);
       if (performance.now() - a > 10 && ++slow > 20) fps = 12;
     };
     resize();
@@ -148,7 +155,7 @@ export default function Shore() {
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [variant]);
 
-  return <canvas ref={ref} className={s.sea} aria-hidden="true" />;
+  return <canvas ref={ref} className={variant === "screen" ? s.screen : s.sea} aria-hidden="true" />;
 }

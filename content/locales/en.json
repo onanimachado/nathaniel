@@ -216,7 +216,9 @@
   "comingSoon": {
     "kicker": "Coming soon,",
     "line": "your audiovisual paradise.",
-    "metaTitle": "Coming soon"
+    "metaTitle": "Coming soon",
+    "soundOn": "Turn on the sound of the sea",
+    "soundOff": "Turn off the sound of the sea"
   },
   "menu": {
     "menu": "Menu",

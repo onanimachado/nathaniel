@@ -1,0 +1,14 @@
+/* Botão discreto do som do mar, no canto da abertura "Em breve" */
+.btn {
+  position: fixed; z-index: 3;
+  right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: color-mix(in srgb, var(--white) 70%, transparent); color: var(--black);
+  border: 1.5px solid var(--black); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--black); }
+.btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.on { animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 70%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+@media (prefers-reduced-motion: reduce) { .on { animation: none; } }

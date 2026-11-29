@@ -1,3 +1,5 @@
 /* Mar do cabeçalho: cobre o menu e passa 20 px para baixo dele (16 no celular), sem bloquear cliques. */
 .sea { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 40px); pointer-events: none; z-index: -1; display: block; }
 @media (max-width: 700px) { .sea { height: calc(100% + 36px); } }
+/* Abertura "Em breve": o mar cobre a tela inteira, por cima do texto */
+.screen { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; display: block; }

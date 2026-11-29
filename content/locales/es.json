@@ -216,7 +216,9 @@
   "comingSoon": {
     "kicker": "Muy pronto,",
     "line": "tu paraíso audiovisual.",
-    "metaTitle": "Muy pronto"
+    "metaTitle": "Muy pronto",
+    "soundOn": "Activar el sonido del mar",
+    "soundOff": "Apagar el sonido del mar"
   },
   "menu": {
     "menu": "Menú",

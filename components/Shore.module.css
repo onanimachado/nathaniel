@@ -1,3 +1,3 @@
-/* Mar do cabeçalho: cobre o menu e passa 150 px para baixo dele (120 no celular), sem bloquear cliques. */
-.sea { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 150px); pointer-events: none; z-index: -1; display: block; }
-@media (max-width: 700px) { .sea { height: calc(100% + 120px); } }
+/* Mar do cabeçalho: cobre o menu e passa 70 px para baixo dele (56 no celular), sem bloquear cliques. */
+.sea { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 70px); pointer-events: none; z-index: -1; display: block; }
+@media (max-width: 700px) { .sea { height: calc(100% + 56px); } }

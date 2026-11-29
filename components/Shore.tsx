@@ -40,7 +40,7 @@ export default function Shore() {
     for (let i = 0; i < 1024; i++) line[i] = vnoise(i * 0.25, 7, 8) * 0.6 + vnoise(i, 31, 8) * 0.4;
     const L = (x: number) => { const i = Math.floor(x), f = x - i; return lerp(line[i & 1023], line[(i + 1) & 1023], sm(f)); };
 
-    const SCALE = window.matchMedia("(max-width: 700px)").matches ? 0.55 : 0.42; // resolução reduzida: o canvas amplia suave
+    const SCALE = window.matchMedia("(max-width: 700px)").matches ? 0.6 : 0.6; // resolução reduzida: o canvas amplia suave
     let W = 1, H = 1, navH = 0;
     let img = ctx.createImageData(1, 1);
     let wet = new Float32Array(1);
@@ -55,7 +55,7 @@ export default function Shore() {
     };
 
     // água funda, turquesa, rasa e transparente; espuma; areia molhada
-    const deep = [23, 92, 116], mid = [63, 172, 186], shallow = [150, 214, 210], foam = [247, 246, 238], wetSand = [150, 118, 70];
+    const deep = [23, 92, 116], mid = [63, 172, 186], shallow = [150, 214, 210], foam = [247, 246, 238], wetSand = [150, 118, 70], sand = [223, 209, 183];
 
     const draw = (t: number) => {
       const d = img.data;
@@ -87,6 +87,10 @@ export default function Shore() {
             const ripple = T(X * 0.9 + drift, (y / SCALE) * 2.4 - t * 14);
             const lift = (ripple - 0.5) * 38 * depth;
             r += lift; g += lift; b += lift;
+            // o que se vê através da água rasa é areia, não a página: água sempre sobre areia
+            const sg = (T(X * 3.3 + 51, (y / SCALE) * 3.3) - 0.5) * 22;
+            r = lerp(sand[0] + sg, r, a); g = lerp(sand[1] + sg, g, a); b = lerp(sand[2] + sg, b, a);
+            a = 1;
             const n = T(X * 1.6 - drift * 0.6, (y / SCALE) * 1.6 + t * 6);
             let f = dist < rimW ? Math.min(1, 0.75 + (n - 0.3)) : 0;
             if (dist < laceW) {
@@ -102,11 +106,18 @@ export default function Shore() {
             r = lerp(r, foam[0], f); g = lerp(g, foam[1], f); b = lerp(b, foam[2], f);
             a = Math.max(a, f * 0.98);
           } else {
+            // areia de verdade embaixo da água: a onda sempre lambe areia, mesmo sobre o vídeo ou seções coloridas.
+            // Fica sólida logo abaixo da beira e some aos poucos até o fim da faixa.
+            const below = -dist, sandW = SH * 0.3;
+            const sa = below < sandW ? 1 : Math.max(0, 1 - (below - sandW) / Math.max(1, H - edge - sandW));
+            const grain = (T(X * 3.3 + 51, (y / SCALE) * 3.3) - 0.5) * 22;
+            r = sand[0] + grain; g = sand[1] + grain; b = sand[2] + grain; a = sa * sa * (3 - 2 * sa);
             const w = wet[x] - y;
             if (w > 0) {
-              a = Math.min(1, w / 10) * 0.3;
-              r = wetSand[0]; g = wetSand[1]; b = wetSand[2];
-              if (T(X * 2.2, (y / SCALE) * 2.2) > 0.78) { r += 30; g += 30; b += 30; }
+              const k = Math.min(1, w / 10) * 0.45; // areia molhada, mais escura
+              r = lerp(r, wetSand[0], k); g = lerp(g, wetSand[1], k); b = lerp(b, wetSand[2], k);
+              if (T(X * 2.2, (y / SCALE) * 2.2) > 0.78) { r += 18 * k; g += 18 * k; b += 18 * k; }
+              a = Math.max(a, k);
             }
             if (dist > -10 && T(X * 3.1 + 17, (y / SCALE) * 3.1) > 0.83) { r = foam[0]; g = foam[1]; b = foam[2]; a = Math.max(a, 0.55 * (1 + dist / 10)); }
           }

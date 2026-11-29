@@ -19,7 +19,6 @@ export default function Services({ t }: { t: Dict }) {
       <div className="wrap">
         <div className={`head2 ${s.head}`}>
           <h2 className="serif" id="units-title">{t.services.titleLine1}<br />{t.services.titleLine2}</h2>
-          <p>{t.services.intro}</p>
         </div>
         <div className={s.sheet}>
           <span className={s.scissors} aria-hidden="true">✂</span>

@@ -40,7 +40,7 @@ export default function Shore() {
     for (let i = 0; i < 1024; i++) line[i] = vnoise(i * 0.25, 7, 8) * 0.6 + vnoise(i, 31, 8) * 0.4;
     const L = (x: number) => { const i = Math.floor(x), f = x - i; return lerp(line[i & 1023], line[(i + 1) & 1023], sm(f)); };
 
-    const SCALE = window.matchMedia("(max-width: 700px)").matches ? 0.6 : 0.55; // resolução reduzida: o canvas amplia suave
+    const SCALE = window.matchMedia("(max-width: 700px)").matches ? 0.65 : 0.7; // resolução reduzida: o canvas amplia suave
     let W = 1, H = 1, navH = 0;
     let img = ctx.createImageData(1, 1);
     let wet = new Float32Array(1);

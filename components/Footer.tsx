@@ -7,11 +7,6 @@ import s from "./Footer.module.css";
 /* Rodapé no formato do rodapé do Vacation: grade com bordas, newsletter, letra miúda e links com quadradinhos. */
 export default function Footer({ t, locale }: { t: Dict; locale: Locale }) {
   const f = t.footer;
-  const email = contact.email ?? f.toDefine;
-  const fill = (text: string) => {
-    const [a, b] = text.split("{email}");
-    return <>{a}<strong>{contact.email ? <a href={`mailto:${contact.email}`}>{email}</a> : email}</strong>{b}</>;
-  };
   const social: { label: string; href?: string }[] = [
     { label: f.social.instagram, href: contact.instagram ? `https://instagram.com/${contact.instagram.replace("@", "")}` : undefined },
     { label: f.social.youtube },
@@ -32,9 +27,10 @@ export default function Footer({ t, locale }: { t: Dict; locale: Locale }) {
                 <span>{t.nav.tagline}</span>
                 <Image className={s.mark} src="/brand/monograma-sombra-rosa.svg" alt="" width={26} height={30} />
               </p>
-              <div className={`${s.cell} ${s.info}`}>
-                <p>{fill(f.info)}</p>
-                <p>{fill(f.jobs)}</p>
+              {/* manifesto da marca (pedido do Nani), no lugar do texto de contato */}
+              <div className={`${s.cell} ${s.info} ${s.manifesto}`}>
+                {t.manifest.stanzas.map((st, i) => <p key={i}>{st.join(" ")}</p>)}
+                <p className={s.welcome}>{t.manifest.welcome}</p>
               </div>
             </div>
             <div className={s.col}>

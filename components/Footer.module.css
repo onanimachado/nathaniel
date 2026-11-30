@@ -55,3 +55,7 @@
   .input { border: 0; border-bottom: 1.5px solid var(--black); }
   .brand i { width: 40px; }
 }
+/* manifesto no rodapé: parágrafos curtos, um pouco menores que o texto de contato que ficava aqui */
+.manifesto { gap: 12px; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.38; }
+.manifesto p { margin: 0; }
+.welcome { font-family: var(--f-script); color: var(--pink); -webkit-text-stroke: 1px var(--black); font-size: 1.5em; margin-top: 4px !important; }

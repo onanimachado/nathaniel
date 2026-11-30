@@ -72,7 +72,7 @@ export default function SeaSound({ on: onLabel, off: offLabel }: { on: string; o
 
   const start = () => {
     const ctx = build();
-    ctx.resume().then(() => { fade(0.55); setPlaying(true); }).catch(() => {});
+    ctx.resume().then(() => { fade(0.275); setPlaying(true); }).catch(() => {});
   };
   const stop = () => { fade(0); setPlaying(false); };
 

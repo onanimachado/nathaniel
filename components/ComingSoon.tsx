@@ -5,7 +5,7 @@ import s from "./ComingSoon.module.css";
 
 /*
  * Abertura "Em breve": o que o público vê no muitobala.com enquanto o site não é lançado.
- * Só a frase e as cores (degradê rosa para bege), sem nome, logo, faixa ou e-mail (pedido do Nani).
+ * Só a frase sobre areia de praia, sem nome, logo, faixa ou e-mail (pedido do Nani).
  * Por cima, o mesmo mar do cabeçalho do site cobrindo a tela: a onda vai e vem passando por cima da frase,
  * com som de mar sintetizado no mesmo ritmo (liga no primeiro toque; botão discreto no canto).
  */

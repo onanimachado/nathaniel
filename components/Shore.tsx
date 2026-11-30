@@ -81,7 +81,9 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
         const s2 = 0.5 + 0.5 * Math.sin(X / (95 + 40 * L(X / 500 + 11)) - t * 0.31 + 1.7);
         const tongue = Math.pow(s1, 4) * 26 + Math.pow(s2, 6) * 12 * (0.6 + 0.4 * Math.sin(t * 0.5 + X / 400));
         const edge = Math.max(navH + P, reach + P * M * (tongue + 2.2 * (L(X / 11 + t * 0.4) - 0.5) + 1.5 * Math.sin(X / 37 + t)));
-        if (edge > wet[x]) wet[x] = edge; else wet[x] -= (retreating ? 0.05 : 0.015) * (screen ? 4 : 1);
+        // areia molhada: começa um pouco além da água (a onda encharca mais que cobre) e seca devagar
+        const soak = edge + P * (screen ? 6 : 10);
+        if (soak > wet[x]) wet[x] = soak; else wet[x] -= (retreating ? 0.03 : 0.01) * (screen ? 4 : 1);
         const rimW = P * M * (2.5 + 3 * L(X / 6 + 40));
         const laceW = P * M * (9 + 10 * L(X / 30 + 9));
         const yEnd = Math.min(H, Math.max(edge, wet[x]) + P * M * 12);
@@ -117,7 +119,7 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
           } else {
             const w = wet[x] - y;
             if (w > 0) {
-              a = Math.min(1, w / 10) * 0.3;
+              a = Math.min(1, w / (P * 14)) * (screen ? 0.3 : 0.5);
               r = wetSand[0]; g = wetSand[1]; b = wetSand[2];
               if (T(X * 2.2, (y / SCALE) * 2.2) > 0.78) { r += 30; g += 30; b += 30; }
             }

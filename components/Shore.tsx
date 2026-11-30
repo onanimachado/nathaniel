@@ -147,7 +147,13 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
     };
     resize();
     draw(tStill);
-    const onResize = () => { resize(); draw(tStill); };
+    // tela cheia no celular: a barra do navegador aparecendo e sumindo muda só a altura; não redesenha por isso
+    let lastW = window.innerWidth;
+    const onResize = () => {
+      if (screen && window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      resize(); draw(tStill);
+    };
     const onScroll = () => draw(tStill);
     window.addEventListener("resize", onResize);
     if (reduce) window.addEventListener("scroll", onScroll, { passive: true });

@@ -1,7 +1,9 @@
 /* Só a frase sobre areia de praia. Sem logo, nome, faixa ou e-mail (pedido do Nani). */
 :global(body):has(.soon) { background: #dccaa4; }
+/* página de espera parada: não rola nem balança no celular (a barra do navegador aparecendo e sumindo fazia a onda pular) */
+:global(html):has(.soon), :global(body):has(.soon) { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .soon {
-  min-height: 100svh; display: flex; align-items: center; justify-content: center;
+  position: fixed; inset: 0; overflow: hidden; touch-action: none; display: flex; align-items: center; justify-content: center;
   padding: 24px 16px; text-align: center;
   /* areia de praia de verdade (pedido do Nani): bege quente com grãos claros e escuros, nada de rosa */
   background-color: #dccaa4;
@@ -11,6 +13,6 @@
     linear-gradient(180deg, #d4bf95 0%, #e2d2b0 60%, #e8dabb 100%);
   background-size: 160px 160px, 220px 220px, 100% 100%;
 }
-/* frase em rosa (pedido do Nani), com sombra preta no estilo dos detalhes da marca, para ler bem sobre a areia */
-.title { color: var(--pink); text-shadow: 2px 2px 0 var(--black); margin: 0; font-family: var(--f-title); font-weight: 400; line-height: 0.95; letter-spacing: -0.01em; font-size: clamp(42px, 7vw, 104px); }
+/* frase em rosa, sem sombra (pedido do Nani) */
+.title { color: var(--pink); margin: 0; font-family: var(--f-title); font-weight: 400; line-height: 0.95; letter-spacing: -0.01em; font-size: clamp(42px, 7vw, 104px); }
 .title span { display: block; }

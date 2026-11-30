@@ -30,7 +30,7 @@ export default function Footer({ t, locale }: { t: Dict; locale: Locale }) {
               {/* manifesto da marca (pedido do Nani), no lugar do texto de contato */}
               <div className={`${s.cell} ${s.info} ${s.manifesto}`}>
                 {t.manifest.stanzas.map((st, i) => <p key={i}>{st.join(" ")}</p>)}
-                <p className={s.welcome}>{t.manifest.welcome}</p>
+                <p className={s.welcome}>{t.manifest.closing}</p>
               </div>
             </div>
             <div className={s.col}>

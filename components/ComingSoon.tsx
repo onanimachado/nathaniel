@@ -13,7 +13,7 @@ export default function ComingSoon({ t }: { t: Dict }) {
   const c = t.comingSoon;
   return (
     <main className={s.soon}>
-      <h1 className={s.title}>
+      <h1 className={s.title} data-sand-text>
         <span>{c.kicker}</span>
         <span>{c.line}</span>
       </h1>

@@ -49,6 +49,50 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
     const SCALE = screen ? (window.matchMedia("(max-width: 700px)").matches ? 0.8 : 0.6) : 1; // cabeçalho em resolução cheia (menos pixelado, pedido do Nani) // resolução reduzida: o canvas amplia suave
     let W = 1, H = 1, navH = 0;
     let img = ctx.createImageData(1, 1);
+    // página de espera: a frase entra no desenho do mar, para a água e a areia molhada mexerem nela
+    let textMask: Float32Array | null = null;
+    const buildTextMask = () => {
+      textMask = null;
+      const el = screen ? document.querySelector<HTMLElement>("[data-sand-text]") : null;
+      if (!el) return;
+      const off = document.createElement("canvas");
+      off.width = W; off.height = H;
+      const o = off.getContext("2d");
+      if (!o) return;
+      const cr = cv.getBoundingClientRect();
+      el.querySelectorAll("span").forEach((sp) => {
+        const st = getComputedStyle(sp);
+        const r = sp.getBoundingClientRect();
+        o.font = `${st.fontWeight} ${parseFloat(st.fontSize) * SCALE}px ${st.fontFamily}`;
+        o.textAlign = "center";
+        o.textBaseline = "alphabetic";
+        // mesmo espaçamento entre letras do CSS, para a frase desenhada cair em cima da frase da página
+        const ls = parseFloat(st.letterSpacing);
+        if ("letterSpacing" in o) (o as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${(isNaN(ls) ? 0 : ls) * SCALE}px`;
+        const m = o.measureText(sp.textContent ?? "");
+        const asc = m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent;
+        const desc = m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent;
+        const base = (r.top - cr.top) * SCALE + (r.height * SCALE - (asc + desc)) / 2 + asc;
+        o.fillStyle = "#000";
+        o.fillText(sp.textContent ?? "", (r.left - cr.left + r.width / 2) * SCALE, base);
+      });
+      const px = o.getImageData(0, 0, W, H).data;
+      textMask = new Float32Array(W * H);
+      for (let i = 0; i < textMask.length; i++) textMask[i] = px[i * 4 + 3] / 255;
+    };
+    const textAt = (x: number, y: number) => {
+      if (!textMask) return 0;
+      const xi = x | 0, yi = y | 0;
+      if (xi < 0 || yi < 0 || xi >= W || yi >= H) return 0;
+      return textMask[yi * W + xi];
+    };
+    // areia de base da página de espera (mesma cor do CSS), para a água e a areia molhada serem opacas sobre a frase
+    const sandAt = (y: number, gx: number, gy: number) => {
+      const q = y / H, g = (T(gx * 3.3 + 51, gy * 3.3) - 0.5) * 16;
+      const c = q < 0.6 ? [lerp(212, 226, q / 0.6), lerp(191, 210, q / 0.6), lerp(149, 176, q / 0.6)] : [lerp(226, 232, (q - 0.6) / 0.4), lerp(210, 218, (q - 0.6) / 0.4), lerp(176, 187, (q - 0.6) / 0.4)];
+      return [c[0] + g, c[1] + g, c[2] + g];
+    };
+    const pink = [214, 123, 191], pinkWet = [168, 84, 146];
     let wet = new Float32Array(1);
     const resize = () => {
       const r = cv.getBoundingClientRect();
@@ -58,6 +102,7 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
       cv.width = W; cv.height = H;
       img = ctx.createImageData(W, H);
       wet = new Float32Array(W);
+      buildTextMask();
     };
 
     // água funda, turquesa, rasa e transparente; espuma; areia molhada
@@ -125,9 +170,26 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
             f = Math.max(f, Math.min(1, Math.max(0, (patch - 0.66) * 6)) * far * 0.85);
             r = lerp(r, foam[0], f); g = lerp(g, foam[1], f); b = lerp(b, foam[2], f);
             a = Math.max(a, f * 0.98);
+            if (textMask) {
+              // embaixo da água: a frase aparece pela água, tremendo com a refração, mais apagada quanto mais fundo
+              const dx = (ripple - 0.5) * 9 * P, dy = (T(X * 0.7 - drift, (y / SCALE) * 1.9 + t * 11) - 0.5) * 7 * P;
+              const gc = sandAt(y, X, y / SCALE);
+              const m = textAt(x + dx, y + dy) * (1 - depth * 0.7);
+              const base = [lerp(gc[0], pinkWet[0], m), lerp(gc[1], pinkWet[1], m), lerp(gc[2], pinkWet[2], m)];
+              r = lerp(base[0], r, a); g = lerp(base[1], g, a); b = lerp(base[2], b, a); a = 1;
+            }
           } else {
             const w = wet[x] - y;
-            if (w > 0) {
+            if (w > 0 && textMask) {
+              // areia molhada sobre a frase: a letra fica mais escura e meio borrada, como escrita na areia que a onda lambeu
+              const k = Math.min(1, w / (P * 14));
+              const gc = sandAt(y, X, y / SCALE);
+              const soakT = Math.min(1, w / (P * 40));
+              const m = textAt(x, y) * (1 - 0.3 * soakT);
+              const pc = [lerp(pink[0], pinkWet[0], soakT), lerp(pink[1], pinkWet[1], soakT), lerp(pink[2], pinkWet[2], soakT)];
+              r = lerp(lerp(gc[0], wetSand[0], 0.3), pc[0], m); g = lerp(lerp(gc[1], wetSand[1], 0.3), pc[1], m); b = lerp(lerp(gc[2], wetSand[2], 0.3), pc[2], m);
+              a = k;
+            } else if (w > 0) {
               a = Math.min(1, w / (P * 14)) * (screen ? 0.3 : 0.5) * ground;
               r = wetSand[0]; g = wetSand[1]; b = wetSand[2];
               if (T(X * 2.2, (y / SCALE) * 2.2) > 0.78) { r += 30; g += 30; b += 30; }
@@ -157,6 +219,8 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
       if (performance.now() - a > 10 && ++slow > 20) fps = 12;
     };
     resize();
+    // a frase usa a fonte do site: refaz a máscara quando a fonte terminar de carregar
+    if (screen) document.fonts.ready.then(() => buildTextMask());
     draw(tStill);
     // tela cheia no celular: a barra do navegador aparecendo e sumindo muda só a altura; não redesenha por isso
     let lastW = window.innerWidth;

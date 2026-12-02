@@ -46,7 +46,7 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
     for (let i = 0; i < 1024; i++) line[i] = vnoise(i * 0.25, 7, 8) * 0.6 + vnoise(i, 31, 8) * 0.4;
     const L = (x: number) => { const i = Math.floor(x), f = x - i; return lerp(line[i & 1023], line[(i + 1) & 1023], sm(f)); };
 
-    const SCALE = screen ? (window.matchMedia("(max-width: 700px)").matches ? 0.5 : 0.38) : window.matchMedia("(max-width: 700px)").matches ? 0.65 : 0.7; // resolução reduzida: o canvas amplia suave
+    const SCALE = screen ? (window.matchMedia("(max-width: 700px)").matches ? 0.5 : 0.38) : 1; // cabeçalho em resolução cheia (menos pixelado, pedido do Nani) // resolução reduzida: o canvas amplia suave
     let W = 1, H = 1, navH = 0;
     let img = ctx.createImageData(1, 1);
     let wet = new Float32Array(1);
@@ -66,6 +66,15 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
     const draw = (t: number) => {
       const d = img.data;
       const scroll = Math.min(1, window.scrollY / 900);
+      // sombra e areia molhada só depois que o vídeo da abertura passa (pedido do Nani): sobre o vídeo a onda fica limpa
+      let ground = 1;
+      const hero = screen ? null : document.querySelector<HTMLElement>('[aria-labelledby="hero-title"]');
+      if (hero) {
+        const hr = hero.getBoundingClientRect();
+        const videoEnd = hr.top + hr.height * 0.85;
+        const stripY = header.getBoundingClientRect().bottom + 30;
+        ground = Math.max(0, Math.min(1, (stripY - videoEnd) / 150));
+      }
       const swash = swashAt(t);
       d.fill(0);
             // tudo em pixels de tela (P), não em proporção da faixa: a beirinha é pequena, mas a oscilação precisa de amplitude
@@ -119,13 +128,15 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
           } else {
             const w = wet[x] - y;
             if (w > 0) {
-              a = Math.min(1, w / (P * 14)) * (screen ? 0.3 : 0.5);
+              a = Math.min(1, w / (P * 14)) * (screen ? 0.3 : 0.5) * ground;
               r = wetSand[0]; g = wetSand[1]; b = wetSand[2];
               if (T(X * 2.2, (y / SCALE) * 2.2) > 0.78) { r += 30; g += 30; b += 30; }
             }
             // sombra da espuma sobre a página, logo além da beira: dá volume à onda
             const sh = -dist / (P * 11 * M);
-            if (sh < 1) { const k = (1 - sh) * (1 - sh) * 0.5; r = lerp(r, 18, k / Math.max(a + k, 1e-3)); g = lerp(g, 44, k / Math.max(a + k, 1e-3)); b = lerp(b, 52, k / Math.max(a + k, 1e-3)); a = Math.min(1, a + k); }
+            if (sh < 1 && ground > 0) { const k = (1 - sh) * (1 - sh) * 0.5 * ground; r = lerp(r, 18, k / Math.max(a + k, 1e-3)); g = lerp(g, 44, k / Math.max(a + k, 1e-3)); b = lerp(b, 52, k / Math.max(a + k, 1e-3)); a = Math.min(1, a + k); }
+            // borda suavizada (anti-serrilhado): meio pixel de espuma se mistura com o que está fora
+            if (dist > -P) { const e = 1 + dist / P; r = lerp(r, foam[0], e); g = lerp(g, foam[1], e); b = lerp(b, foam[2], e); a = Math.max(a, e * 0.95); }
             if (dist > -P * 5 * M && T(X * 3.1 + 17, (y / SCALE) * 3.1) > 0.85) { r = foam[0]; g = foam[1]; b = foam[2]; a = Math.max(a, 0.5 * (1 + dist / (P * 5 * M))); }
           }
           d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = a * 255;

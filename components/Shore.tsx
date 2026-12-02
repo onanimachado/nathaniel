@@ -108,6 +108,7 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
     // água funda, turquesa, rasa e transparente; espuma; areia molhada
     const deep = [23, 92, 116], mid = [63, 172, 186], shallow = [150, 214, 210], foam = [247, 246, 238], wetSand = [150, 118, 70];
 
+    const LIMIT = 30; // px abaixo do menu até onde vão a areia molhada e a sombra no cabeçalho
     const draw = (t: number) => {
       const d = img.data;
       const scroll = Math.min(1, window.scrollY / 900);
@@ -200,6 +201,8 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
             // borda suavizada (anti-serrilhado): meio pixel de espuma se mistura com o que está fora
             if (dist > -P) { const e = 1 + dist / P; r = lerp(r, foam[0], e); g = lerp(g, foam[1], e); b = lerp(b, foam[2], e); a = Math.max(a, e * 0.95); }
             if (dist > -P * 5 * M && T(X * 3.1 + 17, (y / SCALE) * 3.1) > 0.85) { r = foam[0]; g = foam[1]; b = foam[2]; a = Math.max(a, 0.5 * (1 + dist / (P * 5 * M))); }
+            // cabeçalho: areia molhada e sombra param numa linha fixa logo abaixo do menu (pedido do Nani), sumindo suave
+            if (!screen) a *= Math.max(0, Math.min(1, (navH + P * LIMIT - y) / (P * 10)));
           }
           d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = a * 255;
         }

@@ -120,6 +120,14 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
         const stripY = header.getBoundingClientRect().bottom + 30;
         ground = Math.max(0, Math.min(1, (stripY - videoEnd) / 150));
       }
+      // nos cupons de serviço ("Welcome To the Groovy Beach.") a sombra e a areia molhada somem (pedido do Nani)
+      const svc = screen ? null : document.getElementById("servicos");
+      if (svc) {
+        const sr = svc.getBoundingClientRect();
+        const stripY = header.getBoundingClientRect().bottom + 30;
+        const inside = Math.min(stripY - sr.top, sr.bottom - stripY);
+        ground *= 1 - Math.max(0, Math.min(1, (inside + 40) / 120));
+      }
       const swash = swashAt(t);
       d.fill(0);
             // tudo em pixels de tela (P), não em proporção da faixa: a beirinha é pequena, mas a oscilação precisa de amplitude

@@ -46,7 +46,7 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
     for (let i = 0; i < 1024; i++) line[i] = vnoise(i * 0.25, 7, 8) * 0.6 + vnoise(i, 31, 8) * 0.4;
     const L = (x: number) => { const i = Math.floor(x), f = x - i; return lerp(line[i & 1023], line[(i + 1) & 1023], sm(f)); };
 
-    const SCALE = screen ? (window.matchMedia("(max-width: 700px)").matches ? 0.5 : 0.38) : 1; // cabeçalho em resolução cheia (menos pixelado, pedido do Nani) // resolução reduzida: o canvas amplia suave
+    const SCALE = screen ? (window.matchMedia("(max-width: 700px)").matches ? 0.8 : 0.6) : 1; // cabeçalho em resolução cheia (menos pixelado, pedido do Nani) // resolução reduzida: o canvas amplia suave
     let W = 1, H = 1, navH = 0;
     let img = ctx.createImageData(1, 1);
     let wet = new Float32Array(1);

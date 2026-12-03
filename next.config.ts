@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // link de prévia (site-base) aberto para mostrar a clientes: nunca aparece no Google
+      ...(process.env.VERCEL_ENV === "preview"
+        ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] }]
+        : []),
       { source: "/docs/:file*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       ...unlisted.map(({ path }) => ({
         source: path,

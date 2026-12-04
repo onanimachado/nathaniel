@@ -45,3 +45,6 @@
   .langs { font-size: 10.5px; }
   .inner :global(.pill) { font-size: 10.5px; padding: 0.55em 0.95em; letter-spacing: 0.08em; }
 }
+/* [dez/2026] água acima do menu: no iPhone a página passa por baixo da barra de status ao rolar e aparecia
+   acima da onda ("vazando"); esta faixa da cor da água funda cobre essa área */
+.nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; background: #175c74; pointer-events: none; }

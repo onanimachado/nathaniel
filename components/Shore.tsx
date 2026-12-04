@@ -96,8 +96,9 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
     let wet = new Float32Array(1);
     const resize = () => {
       const r = cv.getBoundingClientRect();
-      W = Math.max(1, Math.round(r.width * SCALE));
-      H = Math.max(1, Math.round(r.height * SCALE));
+      const nw = Math.max(1, Math.round(r.width * SCALE)), nh = Math.max(1, Math.round(r.height * SCALE));
+      if (nw === W && nh === H && img) return; // mesmo tamanho: não apaga o canvas (evita piscar no celular)
+      W = nw; H = nh;
       navH = screen ? 0 : header.getBoundingClientRect().height * SCALE;
       cv.width = W; cv.height = H;
       img = ctx.createImageData(W, H);

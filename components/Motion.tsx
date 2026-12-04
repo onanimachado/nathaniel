@@ -18,11 +18,14 @@ export default function Motion() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const lenis = new Lenis({ lerp: 0.1, anchors: true });
-      lenis.on("scroll", ScrollTrigger.update);
-      const tick = (time: number) => lenis.raf(time * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
+      // no celular a barra do navegador muda a altura da tela o tempo todo: não recalcula tudo por isso
+      ScrollTrigger.config({ ignoreMobileResize: true });
+      // rolagem suave só no computador; no toque fica a rolagem nativa do celular (a suave dava travadas e pulos)
+      const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+      const lenis = touch ? null : new Lenis({ lerp: 0.1, anchors: true });
+      lenis?.on("scroll", ScrollTrigger.update);
+      const tick = (time: number) => lenis?.raf(time * 1000);
+      if (lenis) { gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0); }
 
       const scrub = (trigger: Element) => ({ trigger, start: "top bottom", end: "bottom top", scrub: true });
 
@@ -67,7 +70,7 @@ export default function Motion() {
         root.classList.remove("bg-flow");
         gsap.set(document.body, { clearProps: "backgroundColor" });
         gsap.ticker.remove(tick);
-        lenis.destroy();
+        lenis?.destroy();
       };
     });
 

@@ -39,8 +39,11 @@ export default function Clients({ t }: { t: Dict }) {
      * ficam exatamente no centro. Rolando para baixo, os logos correm para a esquerda.
      */
     const compact = window.matchMedia(`(max-width: ${COMPACT_BELOW - 1}px)`);
+    // altura da tela fixa por largura: no celular a barra do navegador aparecendo e sumindo não faz a faixa pular
+    let vh = window.innerHeight, vw = window.innerWidth;
     const place = () => {
       raf = 0;
+      if (window.innerWidth !== vw) { vw = window.innerWidth; vh = window.innerHeight; }
       /* a largura da faixa define o tamanho de cada célula: 13 marcas cabem numa fila */
       vp.style.setProperty("--vpw", `${vp.clientWidth}px`);
       const half = el.scrollWidth / 2;
@@ -49,8 +52,8 @@ export default function Clients({ t }: { t: Dict }) {
       const last = focus[focus.length - 1];
       const focusCenter = (first.offsetLeft + last.offsetLeft + last.offsetWidth) / 2;
       const r = vp.getBoundingClientRect();
-      const factor = compact.matches ? (MOBILE_COVER * half) / (window.innerHeight + r.height) : SCROLL_FACTOR;
-      const offset = reduce ? 0 : (r.top + r.height / 2 - window.innerHeight / 2) * factor;
+      const factor = compact.matches ? (MOBILE_COVER * half) / (vh + r.height) : SCROLL_FACTOR;
+      const offset = reduce ? 0 : (r.top + r.height / 2 - vh / 2) * factor;
       let x = vp.clientWidth / 2 - focusCenter + offset;
       x = (((x % half) + half) % half) - half;
       el.style.transform = `translate3d(${x}px, 0, 0)`;

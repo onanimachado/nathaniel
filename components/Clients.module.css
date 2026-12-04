@@ -14,7 +14,8 @@
   .slide { width: calc(var(--vpw) / 5); height: 72px; padding-inline: 12px; }
   .logo { height: calc(var(--h) * 0.6); }
 }
+/* celular: marcas bem menores (pedido do Nani), cerca de 5 por tela */
 @media (max-width: 599px) {
-  .slide { width: calc(var(--vpw) / 3.3); padding-inline: 10px; }
-  .logo { height: calc(var(--h) * 0.55); }
+  .slide { width: calc(var(--vpw) / 5.2); height: 52px; padding-inline: 8px; }
+  .logo { height: calc(var(--h) * 0.32); }
 }

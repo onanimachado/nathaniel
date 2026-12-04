@@ -158,7 +158,8 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
             const k = 1 - y / H;
             if (depth < 0.5) { const q = depth * 2; r = lerp(shallow[0], mid[0], q); g = lerp(shallow[1], mid[1], q); b = lerp(shallow[2], mid[2], q); }
             else { const q = (depth - 0.5) * 2 * (0.5 + 0.5 * k); r = lerp(mid[0], deep[0], q); g = lerp(mid[1], deep[1], q); b = lerp(mid[2], deep[2], q); }
-            a = Math.min(0.96, 0.32 + depth * 0.9);
+            // cabeçalho: água opaca, nada da página aparece por trás dela (pedido do Nani); na página de espera segue translúcida
+            a = screen ? Math.min(0.96, 0.32 + depth * 0.9) : 1;
             // sob o menu a água é opaca (o conteúdo da página não aparece por trás) e vai ficando transparente suave
             const solid = Math.max(0, Math.min(1, (navH + 14 * SCALE * 2 - y) / (14 * SCALE * 2)));
             a = lerp(a, 1, solid);

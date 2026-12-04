@@ -38,3 +38,10 @@
 .menu [data-soon]::after { top: 50%; left: auto; right: calc(100% + 8px); translate: 4px -50%; }
 .menu [data-soon]:hover::after, .menu [data-soon]:focus::after { translate: 0 -50%; }
 @media (max-width: 599px) { .enter { display: none; } .enterMenu { display: block; } }
+
+/* [dez/2026] Celular mais enxuto e arrojado (pedido do Nani: "tudo muito grande, muito bruto") */
+@media (max-width: 700px) {
+  .inner { padding-block: 6px; gap: 10px; }
+  .langs { font-size: 10.5px; }
+  .inner :global(.pill) { font-size: 10.5px; padding: 0.55em 0.95em; letter-spacing: 0.08em; }
+}

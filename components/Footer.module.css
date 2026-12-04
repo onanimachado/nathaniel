@@ -59,3 +59,21 @@
 .manifesto { gap: 12px; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.38; }
 .manifesto p { margin: 0; }
 .welcome { font-family: var(--f-script); color: var(--pink); -webkit-text-stroke: 1px var(--black); font-size: 1.5em; margin-top: 4px !important; }
+
+/* [dez/2026] Celular mais enxuto e arrojado (pedido do Nani: "tudo muito grande, muito bruto") */
+@media (max-width: 700px) {
+  .cell { padding: 12px 14px; }
+  .head { font-size: 10.5px; }
+  .mark { height: 20px; }
+  .info { font-size: 14px; }
+  .links { font-size: 15px; gap: 6px; }
+  .input { font-size: 15px; }
+  .msg { font-size: 13px; }
+  .fine { font-size: 12px; }
+  .social { font-size: 10.5px; gap: 10px 20px; }
+  .social li { gap: 8px; }
+  .box { width: 15px; height: 15px; }
+  .bottom { font-size: 12px; margin-top: 14px; }
+  .logo { width: 64px; }
+  .manifesto { font-size: 14px; gap: 9px; }
+}

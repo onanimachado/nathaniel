@@ -1,3 +1,9 @@
 /* "Welcome To the Groovy Beach." em duas linhas, na fonte dos títulos (Rocky Condensed), sem mais nada. */
 .manifest { background: var(--beige); padding-block: clamp(56px, 7vw, 120px); }
 .beach { display: grid; justify-items: center; text-align: center; font-family: var(--f-title); font-weight: 400; font-size: clamp(56px, 9vw, 150px); line-height: 0.92; letter-spacing: -0.02em; }
+
+/* [dez/2026] Celular mais enxuto e arrojado (pedido do Nani: "tudo muito grande, muito bruto") */
+@media (max-width: 700px) {
+  .manifest { padding-block: 44px; }
+  .beach { font-size: 46px; letter-spacing: -0.015em; }
+}

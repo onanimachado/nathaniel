@@ -16,3 +16,19 @@
 @media (max-width: 860px) { .fig { width: 78vw; } }
 .mail { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .mail:hover { text-decoration-thickness: 2px; }
+
+/* [dez/2026] Celular mais enxuto e arrojado (pedido do Nani: "tudo muito grande, muito bruto") */
+@media (max-width: 700px) {
+  .figs { padding-block: 10px 40px; }
+  .figs :global(.head2) { padding-bottom: 16px; }
+  .figs :global(.head2) h2 { font-size: 30px; }
+  .figs :global(.head2) p { font-size: 12.5px; }
+  .loop { margin-top: 18px; }
+  .track { gap: 12px; }
+  .fig { width: 64vw; gap: 10px; }
+  .media { border-radius: 10px; border-width: 1px; }
+  .cap { font-size: 12px; left: 8px; bottom: 5px; }
+  .body { gap: 6px; }
+  .body h3 { font-size: 20px; }
+  .body p { font-size: 12.5px; line-height: 1.45; }
+}

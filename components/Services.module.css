@@ -53,3 +53,15 @@
 }
 @media (max-width: 599px) { .cell { width: 72vw; } }
 @media (prefers-reduced-motion: reduce) { .cell:hover .coupon { transform: none; } }
+
+/* [dez/2026] Celular mais enxuto e arrojado (pedido do Nani: "tudo muito grande, muito bruto") */
+@media (max-width: 700px) {
+  .services { padding-block: 44px; }
+  .head h2 { font-size: 32px; letter-spacing: -0.015em; }
+  .cell { width: 58vw; }
+  .title { font-size: 21px; }
+  .line { font-size: 11.5px; line-height: 1.35; margin-bottom: 8px; }
+  .cta { font-size: 10px; }
+  .scissors { font-size: 16px; }
+  .hint { font-size: 10px; margin-top: 10px; }
+}

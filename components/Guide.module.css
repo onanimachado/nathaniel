@@ -17,3 +17,13 @@
   opacity: 0; pointer-events: none; transition: opacity 0.18s var(--ease), translate 0.18s var(--ease);
 }
 .soon:hover::after, .soon:focus-visible::after { opacity: 1; translate: -50% 0; }
+
+/* [dez/2026] Celular mais enxuto e arrojado (pedido do Nani: "tudo muito grande, muito bruto") */
+@media (max-width: 700px) {
+  .row { padding-block: 14px; gap: 3px; }
+  .row time { font-size: 15px; letter-spacing: 0.04em; }
+  .row h3 { font-size: 22px; }
+  .row p { font-size: 12.5px; }
+  .row :global(.pill) { font-size: 10.5px; margin-top: 8px; }
+  .kicker { font-size: 12px; }
+}

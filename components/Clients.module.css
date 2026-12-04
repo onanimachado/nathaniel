@@ -19,3 +19,8 @@
   .slide { width: calc(var(--vpw) / 5.2); height: 52px; padding-inline: 8px; }
   .logo { height: calc(var(--h) * 0.32); }
 }
+
+/* [dez/2026] Celular mais enxuto e arrojado (pedido do Nani: "tudo muito grande, muito bruto") */
+@media (max-width: 700px) {
+  .clients { padding-block: 22px 6px; }
+}

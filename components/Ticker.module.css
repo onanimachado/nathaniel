@@ -4,3 +4,9 @@
 @keyframes tick { to { transform: translateX(-50%); } }
 @media (max-width: 600px) { .track span { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+
+/* [dez/2026] Celular mais enxuto e arrojado (pedido do Nani: "tudo muito grande, muito bruto") */
+@media (max-width: 700px) {
+  .track { padding-block: 3px 2px; }
+  .track span { font-size: 13px; letter-spacing: 0.04em; }
+}

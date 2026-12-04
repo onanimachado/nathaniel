@@ -216,12 +216,16 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
       ctx.putImageData(img, 0, 0);
     };
 
-    let raf = 0, last = 0, fps = 24, slow = 0;
+    const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    let raf = 0, last = 0, fps = touch ? 20 : 24, slow = 0, scrolling = 0;
+    // celular: enquanto o dedo rola a página a onda espera (a rolagem fica lisa) e volta logo depois
+    const onTouchScroll = () => { scrolling = performance.now() + 140; };
+    if (touch && !screen) window.addEventListener("scroll", onTouchScroll, { passive: true });
     const tStill = 2;
     // aparelho lento (desenho passando de 10 ms): a onda passa a 12 quadros por segundo, para não travar o vídeo
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      if (document.hidden || now - last < 1000 / fps) return;
+      if (document.hidden || now - last < 1000 / fps || now < scrolling) return;
       last = now;
       const a = performance.now();
       draw(now / 1000);
@@ -246,6 +250,7 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onTouchScroll);
     };
   }, [variant]);
 

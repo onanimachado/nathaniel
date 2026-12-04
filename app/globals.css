@@ -65,6 +65,8 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* grão parado: animado, ele obrigava o navegador a redesenhar a tela inteira e travava o vídeo da abertura */
 }
+/* no celular o grão sem mistura de camadas: a mistura sobre a tela inteira pesava na rolagem */
+@media (hover: none), (pointer: coarse) { body::after { mix-blend-mode: normal; opacity: calc(var(--grain, 0.16) * 0.7); } }
 @keyframes grain {
   0% { transform: translate(0, 0); }
   20% { transform: translate(-3%, 2%); }

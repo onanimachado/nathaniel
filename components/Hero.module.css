@@ -16,4 +16,5 @@
 .center { width: min(62vw, 560px, 62svh); padding-block: clamp(32px, 6vh, 64px); }
 .logo { transition: transform 0.6s var(--ease); }
 .logo img { display: block; width: 100%; height: auto; }
-@media (max-width: 700px) { .center { width: min(80vw, 420px); } }
+/* celular: abertura mais baixa e logo menor, acompanhando o vídeo (pedido do Nani) */
+@media (max-width: 700px) { .hero { min-height: 58svh; } .center { width: min(56vw, 300px); padding-block: 24px; } }

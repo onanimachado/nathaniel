@@ -23,7 +23,7 @@ export default function Guide({ t }: { t: Dict }) {
                   {tx.meta && <p>{tx.meta}</p>}
                 </div>
                 {w.href ? (
-                  <a className={`pill pill--${w.pill}`} href={w.href} target="_blank" rel="noopener noreferrer">{tx.cta} ↗</a>
+                  <a className={`pill pill--${w.pill}`} href={w.href} target="_blank" rel="noopener noreferrer">{tx.cta} {"\u2197\uFE0E"}</a>
                 ) : (
                   <span className={`pill pill--${w.pill} ${s.soon}`} data-soon={t.guide.soon} tabIndex={0} aria-label={`${tx.cta}. ${t.guide.soon}`}>{tx.cta}</span>
                 )}

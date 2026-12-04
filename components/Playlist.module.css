@@ -8,3 +8,5 @@
 .deck { background: var(--black); border-radius: 22px; padding: 14px; box-shadow: 8px 8px 0 color-mix(in srgb, var(--black) 35%, transparent); }
 .deck iframe { display: block; border: 0; border-radius: 12px; }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+/* celular: player compacto (só a faixa tocando), moldura mais fina */
+@media (max-width: 700px) { .deck { padding: 8px; border-radius: 16px; box-shadow: 5px 5px 0 color-mix(in srgb, var(--black) 35%, transparent); } .deck iframe { height: 152px; } }

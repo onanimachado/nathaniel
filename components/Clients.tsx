@@ -15,6 +15,8 @@ const SCROLL_FACTOR = 0.1;
    a faixa está no meio da tela. */
 const COMPACT_BELOW = 1000;
 const MOBILE_COVER = 0.85;
+/* no celular a faixa anda no máximo a 35% da velocidade da rolagem, calma como a fila do portfólio (pedido do Nani) */
+const MOBILE_SPEED = 0.35;
 
 /*
  * Faixa de marcas no espírito da faixa de imprensa do Vacation: anda sozinha em loop,
@@ -52,7 +54,7 @@ export default function Clients({ t }: { t: Dict }) {
       const last = focus[focus.length - 1];
       const focusCenter = (first.offsetLeft + last.offsetLeft + last.offsetWidth) / 2;
       const r = vp.getBoundingClientRect();
-      const factor = compact.matches ? (MOBILE_COVER * half) / (vh + r.height) : SCROLL_FACTOR;
+      const factor = compact.matches ? Math.min(MOBILE_SPEED, (MOBILE_COVER * half) / (vh + r.height)) : SCROLL_FACTOR;
       const offset = reduce ? 0 : (r.top + r.height / 2 - vh / 2) * factor;
       let x = vp.clientWidth / 2 - focusCenter + offset;
       x = (((x % half) + half) % half) - half;

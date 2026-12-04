@@ -12,7 +12,7 @@ export default function Playlist({ t }: { t: Dict }) {
           <p className={s.kicker}>{p.kicker}</p>
           <h2 id="playlist-title" className="serif">{p.title}</h2>
           <p>{p.text}</p>
-          <a className="pill pill--blue" href={playlist.url} target="_blank" rel="noopener noreferrer">{p.open} ↗</a>
+          <a className="pill pill--blue" href={playlist.url} target="_blank" rel="noopener noreferrer">{p.open} {"\u2197\uFE0E"}</a>
         </div>
         <div className={s.deck}>
           <iframe

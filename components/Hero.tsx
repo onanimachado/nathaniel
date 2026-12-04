@@ -22,9 +22,14 @@ export default function Hero({ t }: { t: Dict }) {
     const start = () => {
       v.play().catch(() => {});
     };
-    if (v.readyState >= 4) start();
+    // no iPhone o navegador não pré-carrega o vídeo antes do play, então o "canplaythrough" pode nunca chegar:
+    // no toque, pede o play logo; e qualquer toque na página tenta de novo (modo de economia de bateria bloqueia)
+    const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    const retry = () => { if (v.paused) start(); };
+    if (v.readyState >= 4 || touch) start();
     else v.addEventListener("canplaythrough", start, { once: true });
-    return () => v.removeEventListener("canplaythrough", start);
+    window.addEventListener("touchstart", retry, { passive: true, once: true });
+    return () => { v.removeEventListener("canplaythrough", start); window.removeEventListener("touchstart", retry); };
   }, []);
 
   function onMove(e: React.PointerEvent<HTMLElement>) {

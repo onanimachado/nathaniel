@@ -29,17 +29,18 @@ export default function Motion() {
 
       const scrub = (trigger: Element) => ({ trigger, start: "top bottom", end: "bottom top", scrub: true });
 
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+      // paralaxe só no computador: no celular, menos coisa mexendo durante a rolagem
+      if (!touch) gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
         const d = parseFloat(el.dataset.parallax ?? "0");
         gsap.fromTo(el, { y: -d }, { y: d, ease: "none", scrollTrigger: scrub(el) });
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
+      if (!touch) gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
         const d = parseFloat(el.dataset.drift ?? "0");
         gsap.fromTo(el, { x: d }, { x: -d, ease: "none", scrollTrigger: scrub(el) });
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-parallax-img]").forEach((frame) => {
+      if (!touch) gsap.utils.toArray<HTMLElement>("[data-parallax-img]").forEach((frame) => {
         const img = frame.querySelector("img");
         if (!img) return;
         gsap.fromTo(img, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: "none", scrollTrigger: scrub(frame) });

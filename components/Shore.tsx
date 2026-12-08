@@ -24,7 +24,8 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
     if (!box || !header) return;
     const screen = variant === "screen";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const SCALE = screen ? (window.matchMedia("(max-width: 700px)").matches ? 0.8 : 0.6) : 1;
+    // cabeçalho na resolução da tela (até 2x, telas de retina): sem pixel (pedido do Nani); o worker dá conta
+    const SCALE = screen ? (window.matchMedia("(max-width: 700px)").matches ? 0.8 : 0.6) : Math.min(2, Math.max(1, window.devicePixelRatio || 1));
     const tStill = 2;
 
     // um canvas novo a cada montagem (um canvas entregue ao worker não volta)
@@ -62,7 +63,7 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
       try {
         worker = new Worker(new URL("./shore.worker.ts", import.meta.url));
         const off = cv.transferControlToOffscreen();
-        worker.postMessage({ type: "init", canvas: off, scale: SCALE, fps: 30, still: reduce }, [off]);
+        worker.postMessage({ type: "init", canvas: off, scale: SCALE, fps: 60, still: reduce }, [off]);
       } catch {
         worker?.terminate();
         worker = null;

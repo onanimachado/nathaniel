@@ -26,14 +26,17 @@ const loop = () => {
   timer = 0;
   if (!visible || still) return;
   const now = performance.now();
-  if (now - last >= 1000 / fps - 2) {
+  if (now - last >= 1000 / fps - 4) {
     last = now;
     const a = performance.now();
     paint(now / 1000);
-    // aparelho lento: cai para 20 quadros por segundo
-    if (performance.now() - a > 22 && ++slow > 20) fps = 20;
+    // aparelho lento: desce para 30 e depois 20 quadros por segundo
+    const took = performance.now() - a;
+    if (took > 1000 / fps * 0.8 && ++slow > 20) { fps = fps > 30 ? 30 : 20; slow = 0; }
   }
-  timer = self.setTimeout(loop, 1000 / fps / 2) as unknown as number;
+  // no compasso da tela quando o navegador deixa (mais liso); senão, por relógio
+  const w = self as unknown as { requestAnimationFrame?: (cb: () => void) => number };
+  timer = w.requestAnimationFrame ? w.requestAnimationFrame(loop) : (self.setTimeout(loop, 1000 / fps / 2) as unknown as number);
 };
 const start = () => { if (!timer) loop(); };
 

@@ -19,13 +19,13 @@ export const hero = {
  * O que a gente faz: a ordem e a cor de cada card. Título, etiqueta, texto e botão
  * de cada serviço ficam em services.items.<id> nos arquivos de idioma.
  */
-export type Service = { id: "design" | "musica" | "video" | "foto"; card: "blue" | "pink" | "yellow" | "white"; image: string };
+export type Service = { id: "design" | "musica" | "video" | "foto"; card: "blue" | "pink" | "yellow" | "white"; image: string; featured?: boolean };
 
 // Ordem pedida pelo Nani (nov/2026): cinema, foto, música, design.
 // Cada serviço é um cupom: foto, nome do serviço, uma linha e botão (components/Services.tsx).
 // Imagens [nov/2026]: anúncios impressos vintage escolhidos pelo Nani como referência (câmera, boné, walkman, computador), em public/servicos.
 export const services: Service[] = [
-  { id: "video", card: "yellow", image: "/servicos/cinema.jpg" },
+  { id: "video", card: "yellow", image: "/servicos/cinema.jpg", featured: true }, // o forte da empresa: cupom maior, com selo (pedido do Nani, dez/2026)
   { id: "foto", card: "white", image: "/servicos/foto.jpg" },
   { id: "musica", card: "pink", image: "/servicos/musica.jpg" },
   { id: "design", card: "blue", image: "/servicos/design.jpg" },

@@ -24,11 +24,13 @@ export default function Services({ t }: { t: Dict }) {
           <span className={s.scissors} aria-hidden="true">✂</span>
           <ul className={s.row}>
             {services.map((sv) => (
-              <li className={s.cell} key={sv.id}>
+              <li className={`${s.cell} ${sv.featured ? s.featured : ""}`} key={sv.id}>
                 <article className={`${s.coupon} ${s[sv.card]}`} aria-labelledby={`ad-${sv.id}`}>
                   <div className={s.photo}>
-                    <Image src={sv.image} alt="" fill sizes="(max-width: 1100px) 280px, 22vw" />
+                    <Image src={sv.image} alt="" fill sizes={sv.featured ? "(max-width: 1100px) 420px, 36vw" : "(max-width: 1100px) 280px, 22vw"} />
                   </div>
+                  {/* selo do serviço carro-chefe, como carimbo de anúncio impresso */}
+                  {sv.featured && <span className={s.stamp}>{t.services.featured}</span>}
                   <h3 id={`ad-${sv.id}`} className={s.title}>{it[sv.id].title}</h3>
                   <p className={s.line}>{it[sv.id].line}</p>
                   <a className={`pill ${pillFor[sv.card]} ${s.cta}`} href={quoteHref(`${it[sv.id].cta}: ${it[sv.id].title.replace(/\.$/, "")}`)}>{it[sv.id].cta}</a>

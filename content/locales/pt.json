@@ -72,7 +72,7 @@
     "titleLine1": "Welcome To the",
     "titleLine2": "Groovy Beach.",
     "intro": "Cinema, foto, música e design debaixo do mesmo teto. A gente entrega o projeto inteiro, do primeiro rabisco ao último corte. Escolha o seu cupom.",
-    "featured": "Welcome to paradise.",
+    "stamps": { "video": "Your Paradise", "foto": "Strike a Pose", "musica": "Cool & Calm", "design": "Easy on the Eyes" },
     "hint": "✂ recorte e guarde",
     "items": {
       "design": {

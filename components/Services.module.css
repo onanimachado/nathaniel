@@ -84,14 +84,94 @@
 }
 .featured::before { top: -22px; right: -12px; width: 42px; height: 50px; transform: rotate(8deg); }
 .featured::after { bottom: -10px; left: -14px; width: 34px; height: 40px; transform: scaleX(-1) rotate(6deg); }
-/* frase no visor da câmera da foto (o painel escuro do lado direito da Philips), como mostrador de filmadora:
-   letra de pixel acesa, com brilho leve; posição em % da foto, tamanho acompanha a largura da foto */
+/* frases dos cupons, cada uma num letreiro dos anos 70/80 (referências do Nani, dez/2026);
+   posição em % da foto e tamanho em cqw, para acompanhar a foto em qualquer tela */
 .photo { container-type: inline-size; }
-.screen {
-  position: absolute; z-index: 2; left: 62%; top: 20%; width: 28%;
-  font-family: var(--font-vhs), monospace; font-size: 6cqw; line-height: 0.95; text-transform: uppercase; text-align: center;
-  color: #e9f2c4; text-shadow: 0 0 3px rgba(233, 242, 196, 0.85), 0 0 9px rgba(180, 220, 150, 0.45);
-  pointer-events: none;
+.stamp { position: absolute; z-index: 2; pointer-events: none; white-space: nowrap; line-height: 0.9; }
+
+/* cinema, "Your Paradise": letra gorda e arredondada amarela, com volume rosa, contorno de tinta e brilho leve */
+.stamp_video {
+  right: 5%; bottom: 6%; display: block; width: 60%; white-space: normal; text-align: right;
+  font-family: var(--font-retro), var(--f-sub); font-weight: 700; font-size: 13cqw; line-height: 0.86;
+  color: var(--yellow); transform: rotate(-6deg) skewX(-6deg);
+  -webkit-text-stroke: 0.25cqw var(--black); paint-order: stroke fill;
+  text-shadow: 1px 1px 0 var(--pink), 2px 2px 0 var(--pink), 3px 3px 0 var(--pink), 4px 4px 0 var(--pink), 5px 5px 0 var(--pink), 6px 6px 0 var(--black);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--yellow) 45%, transparent));
 }
+
+/* foto, "Strike a Pose": letra fina e geométrica branca com rastro de arco-íris saindo para trás (Colorburst) */
+.stamp_foto {
+  left: 50%; bottom: 9%; transform: translateX(-50%) rotate(-5deg);
+  font-family: var(--font-text), sans-serif; font-size: 13cqw; letter-spacing: -0.02em;
+  color: var(--white); -webkit-text-stroke: 0.12cqw var(--black); paint-order: stroke fill;
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.7),
+    -1px 2px 0 #f2d36b, -2px 4px 0 #1c1a17, -3px 6px 0 #f2b36b, -4px 8px 0 #1c1a17,
+    -5px 10px 0 #ef8fb5, -6px 12px 0 #1c1a17, -7px 14px 0 #d67bbf, -8px 16px 0 #1c1a17,
+    -9px 18px 0 #a98fd8, -10px 20px 0 #1c1a17, -11px 22px 0 #8ec5d1, -12px 24px 0 #1c1a17,
+    -13px 26px 0 #b9e0a8;
+}
+
+/* música, "Cool & Calm": cursiva amarela com contorno e sombra pretos e linhas de velocidade (This Girl) */
+.stamp_musica {
+  left: 3%; bottom: 8%; transform: rotate(-9deg);
+  font-family: var(--font-script), cursive; font-size: 15cqw; padding-left: 16cqw;
+  color: var(--yellow); -webkit-text-stroke: 0.35cqw var(--black); paint-order: stroke fill;
+  text-shadow: 0.5cqw 0.6cqw 0 var(--black);
+}
+.stamp_musica::before {
+  content: ""; position: absolute; left: 0; top: 42%; width: 20cqw; height: 6.2cqw;
+  background:
+    linear-gradient(var(--yellow), var(--yellow)) 0 0 / 100% 1.4cqw no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) 3cqw 2.4cqw / calc(100% - 3cqw) 1.4cqw no-repeat,
+    linear-gradient(var(--yellow), var(--yellow)) 6cqw 4.8cqw / calc(100% - 6cqw) 1.4cqw no-repeat;
+  filter: drop-shadow(0.3cqw 0 0 var(--black)) drop-shadow(-0.3cqw 0 0 var(--black)) drop-shadow(0 0.3cqw 0 var(--black)) drop-shadow(0 -0.3cqw 0 var(--black)) drop-shadow(0.5cqw 0.6cqw 0 var(--black));
+  border-radius: 1cqw;
+}
+
+/* design, "Easy on the Eyes": letra gorda cor de papel derretendo em degradê rosa, laranja e azul (Magic) */
+.stamp_design {
+  left: 4%; top: 58%; transform: rotate(-3deg);
+  font-family: var(--font-melt), var(--f-sub); font-size: 10cqw; letter-spacing: -0.01em;
+  color: var(--white); -webkit-text-stroke: 0.15cqw var(--black); paint-order: stroke fill;
+ text-shadow:
+    0 0.45cqw 0 rgba(215,124,183,1),
+    0 0.90cqw 0 rgba(217,125,175,1),
+    0 1.35cqw 0 rgba(218,126,167,1),
+    0 1.80cqw 0 rgba(220,127,159,1),
+    0 2.25cqw 0 rgba(221,128,151,1),
+    0 2.70cqw 0 rgba(223,129,143,1),
+    0 3.15cqw 0 rgba(224,130,135,1),
+    0 3.60cqw 0 rgba(225,131,127,1),
+    0 4.05cqw 0 rgba(227,132,119,1),
+    0 4.50cqw 0 rgba(228,133,111,1),
+    0 4.95cqw 0 rgba(230,133,103,1),
+    0 5.40cqw 0 rgba(231,134,95,1),
+    0 5.85cqw 0 rgba(231,135,94,1),
+    0 6.30cqw 0 rgba(230,133,103,1),
+    0 6.75cqw 0 rgba(228,132,112,1),
+    0 7.20cqw 0 rgba(226,131,122,1),
+    0 7.65cqw 0 rgba(225,130,131,1),
+    0 8.10cqw 0 rgba(223,129,140,1),
+    0 8.55cqw 0 rgba(221,128,150,1),
+    0 9.00cqw 0 rgba(220,127,159,1),
+    0 9.45cqw 0 rgba(218,126,169,1),
+    0 9.90cqw 0 rgba(216,125,178,1),
+    0 10.35cqw 0 rgba(215,123,187,1),
+    0 10.80cqw 0 rgba(208,123,192,1),
+    0 11.25cqw 0 rgba(199,124,193,1),
+    0 11.70cqw 0 rgba(189,124,195,0.93),
+    0 12.15cqw 0 rgba(179,124,196,0.84),
+    0 12.60cqw 0 rgba(170,124,198,0.75),
+    0 13.05cqw 0 rgba(160,125,199,0.67),
+    0 13.50cqw 0 rgba(151,125,200,0.58),
+    0 13.95cqw 0 rgba(141,125,202,0.49),
+    0 14.40cqw 0 rgba(131,126,203,0.4),
+    0 14.85cqw 0 rgba(122,126,205,0.31),
+    0 15.30cqw 0 rgba(112,126,206,0.23),
+    0 15.75cqw 0 rgba(103,127,208,0.14),
+    0 16.20cqw 0 rgba(93,127,209,0.05);
+}
+
 @media (max-width: 700px) {
 }

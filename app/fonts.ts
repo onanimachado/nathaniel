@@ -1,4 +1,4 @@
-import { Instrument_Serif, Questrial, Poppins, Yellowtail, VT323 } from "next/font/google";
+import { Instrument_Serif, Questrial, Poppins, Yellowtail, VT323, Fredoka, Titan_One } from "next/font/google";
 
 /*
  * Substitutos livres das fontes do MIV:
@@ -13,6 +13,9 @@ export const sub = Poppins({ weight: ["600", "700"], subsets: ["latin"], variabl
 export const script = Yellowtail({ weight: "400", subsets: ["latin"], variable: "--font-script", display: "swap" });
 export const vhs = VT323({ weight: "400", subsets: ["latin"], variable: "--font-vhs", display: "swap" });
 
-// letreiro de TV dos anos 70/80 ("Cool & Calm" no cupom de cinema): arredondada e gorda
+// frases dos cupons de serviço (letreiros de TV dos anos 70/80):
+// "Your Paradise" (cinema) arredondada e gorda; "Easy on the Eyes" (design) gorda que derrete
+export const retro = Fredoka({ weight: "700", subsets: ["latin"], variable: "--font-retro", display: "swap", preload: false });
+export const melt = Titan_One({ weight: "400", subsets: ["latin"], variable: "--font-melt", display: "swap", preload: false });
 
-export const fontVariables = [title, text, sub, script, vhs].map((f) => f.variable).join(" ");
+export const fontVariables = [title, text, sub, script, vhs, retro, melt].map((f) => f.variable).join(" ");

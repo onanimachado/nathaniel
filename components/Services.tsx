@@ -28,8 +28,8 @@ export default function Services({ t }: { t: Dict }) {
                 <article className={`${s.coupon} ${s[sv.card]}`} aria-labelledby={`ad-${sv.id}`}>
                   <div className={s.photo}>
                     <Image src={sv.image} alt="" fill sizes="(max-width: 1100px) 280px, 22vw" />
-                    {/* serviço carro-chefe: frase acesa no visor da câmera da foto, como mostrador de filmadora */}
-                    {sv.featured && <span className={s.screen} aria-hidden="true">{t.services.featured}</span>}
+                    {/* frase curta de cada serviço, cada uma num letreiro de TV/disco dos anos 70/80 diferente */}
+                    <span className={`${s.stamp} ${s[`stamp_${sv.id}`]}`} data-text={t.services.stamps[sv.id]} aria-hidden="true">{t.services.stamps[sv.id]}</span>
                   </div>
                   <h3 id={`ad-${sv.id}`} className={s.title}>{it[sv.id].title}</h3>
                   <p className={s.line}>{it[sv.id].line}</p>

@@ -166,7 +166,7 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
               r = lerp(lerp(gc[0], wetSand[0], 0.3), pc[0], m); g = lerp(lerp(gc[1], wetSand[1], 0.3), pc[1], m); b = lerp(lerp(gc[2], wetSand[2], 0.3), pc[2], m);
               a = k;
             } else if (w > 0) {
-              a = Math.min(1, w / (P * 14)) * (screen ? 0.3 : 0.5) * ground;
+              a = screen ? Math.min(1, w / (P * 14)) * 0.3 * ground : 0; // cabeçalho sem areia molhada (o Nani via como sombra)
               r = wetSand[0]; g = wetSand[1]; b = wetSand[2];
               if (T(X * 2.2, (y / SCALE) * 2.2) > 0.78) { r += 30; g += 30; b += 30; }
             }

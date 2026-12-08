@@ -29,8 +29,13 @@ export default function Services({ t }: { t: Dict }) {
                   <div className={s.photo}>
                     <Image src={sv.image} alt="" fill sizes={sv.featured ? "(max-width: 1100px) 420px, 36vw" : "(max-width: 1100px) 280px, 22vw"} />
                   </div>
-                  {/* selo do serviço carro-chefe, como carimbo de anúncio impresso */}
-                  {sv.featured && <span className={s.stamp}>{t.services.featured}</span>}
+                  {/* letreiro "Cool & Calm" do serviço carro-chefe, como vinheta de TV dos anos 70/80 */}
+                  {sv.featured && (
+                    <span className={s.lettering} aria-hidden="true">
+                      <span>{t.services.featured.split(" & ")[0]} &amp;</span>
+                      <span>{t.services.featured.split(" & ")[1] ?? ""}</span>
+                    </span>
+                  )}
                   <h3 id={`ad-${sv.id}`} className={s.title}>{it[sv.id].title}</h3>
                   <p className={s.line}>{it[sv.id].line}</p>
                   <a className={`pill ${pillFor[sv.card]} ${s.cta}`} href={quoteHref(`${it[sv.id].cta}: ${it[sv.id].title.replace(/\.$/, "")}`)}>{it[sv.id].cta}</a>

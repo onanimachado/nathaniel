@@ -68,11 +68,21 @@
 
 /* [dez/2026] Produção cinematográfica em destaque (o forte da empresa, pedido do Nani):
    cupom mais largo, foto mais aberta, título maior e um selo de carimbo */
-.row { grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr)); }
-.featured .photo { aspect-ratio: 4 / 3; }
-.featured .photo img { object-position: 50% 30%; }
-.featured .title { font-size: clamp(34px, 3.4vw, 56px); }
-.featured .line { font-size: 15.5px; max-width: 34ch; }
+/* fundo do cupom em destaque: grade de TV antiga em azul com linhas claras, brilho amarelo atrás do cupom e duas estrelas */
+.featured {
+  position: relative; z-index: 1; padding: clamp(16px, 1.5vw, 22px);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 13px, color-mix(in srgb, var(--white) 75%, transparent) 13px 14.5px),
+    repeating-linear-gradient(90deg, transparent 0 13px, color-mix(in srgb, var(--white) 75%, transparent) 13px 14.5px),
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--blue) 70%, var(--white)) 0%, #3f7f95 100%);
+}
+.featured .coupon { box-shadow: 0 0 0 1.5px var(--black), 0 0 22px 6px color-mix(in srgb, var(--yellow) 85%, transparent), 0 0 60px 10px color-mix(in srgb, var(--pink) 45%, transparent); }
+.featured::before, .featured::after {
+  content: "★"; position: absolute; z-index: 2; pointer-events: none; color: var(--white);
+  -webkit-text-stroke: 1.2px var(--black); paint-order: stroke fill; line-height: 1;
+}
+.featured::before { top: -6px; right: -4px; font-size: 30px; transform: rotate(12deg); }
+.featured::after { bottom: -4px; left: -6px; font-size: 22px; transform: rotate(-14deg); }
 /* letreiro "Cool & Calm" no canto da foto, como vinheta de TV dos anos 70/80: letra gorda e arredondada em amarelo,
    com volume rosa e contorno de tinta, um brilho leve de tubo de TV; discreto, sem etiqueta */
 .lettering {
@@ -86,10 +96,6 @@
   pointer-events: none;
 }
 .lettering span:last-child { margin-right: 0.5em; }
-@media (max-width: 1100px) { .featured { width: clamp(340px, 52vw, 440px); } }
-@media (max-width: 599px) { .featured { width: 84vw; } }
 @media (max-width: 700px) {
-  .featured .title { font-size: 28px; }
-  .featured .line { font-size: 12.5px; }
   .lettering { font-size: 26px; right: 18px; }
 }

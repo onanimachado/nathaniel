@@ -27,7 +27,7 @@ export default function Services({ t }: { t: Dict }) {
               <li className={`${s.cell} ${sv.featured ? s.featured : ""}`} key={sv.id}>
                 <article className={`${s.coupon} ${s[sv.card]}`} aria-labelledby={`ad-${sv.id}`}>
                   <div className={s.photo}>
-                    <Image src={sv.image} alt="" fill sizes={sv.featured ? "(max-width: 1100px) 420px, 36vw" : "(max-width: 1100px) 280px, 22vw"} />
+                    <Image src={sv.image} alt="" fill sizes="(max-width: 1100px) 280px, 22vw" />
                   </div>
                   {/* letreiro "Cool & Calm" do serviço carro-chefe, como vinheta de TV dos anos 70/80 */}
                   {sv.featured && (

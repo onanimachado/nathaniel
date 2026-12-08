@@ -84,19 +84,14 @@
 }
 .featured::before { top: -22px; right: -12px; width: 42px; height: 50px; transform: rotate(8deg); }
 .featured::after { bottom: -10px; left: -14px; width: 34px; height: 40px; transform: scaleX(-1) rotate(6deg); }
-/* letreiro "Cool & Calm" no canto da foto, como vinheta de TV dos anos 70/80: letra gorda e arredondada em amarelo,
-   com volume rosa e contorno de tinta, um brilho leve de tubo de TV; discreto, sem etiqueta */
-.lettering {
-  position: absolute; z-index: 3; right: 26px; top: 46%;
-  display: grid; justify-items: end; gap: 0;
-  font-family: var(--font-retro), var(--f-sub); font-weight: 700; font-size: clamp(30px, 2.9vw, 44px); line-height: 0.86; letter-spacing: -0.01em;
-  color: var(--yellow); transform: rotate(-6deg) skewX(-6deg);
-  -webkit-text-stroke: 1.2px var(--black); paint-order: stroke fill;
-  text-shadow: 1px 1px 0 var(--pink), 2px 2px 0 var(--pink), 3px 3px 0 var(--pink), 4px 4px 0 var(--pink), 5px 5px 0 var(--pink), 6px 6px 0 var(--black);
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--yellow) 45%, transparent));
+/* frase no visor da câmera da foto (o painel escuro do lado direito da Philips), como mostrador de filmadora:
+   letra de pixel acesa, com brilho leve; posição em % da foto, tamanho acompanha a largura da foto */
+.photo { container-type: inline-size; }
+.screen {
+  position: absolute; z-index: 2; left: 62%; top: 20%; width: 28%;
+  font-family: var(--font-vhs), monospace; font-size: 6cqw; line-height: 0.95; text-transform: uppercase; text-align: center;
+  color: #e9f2c4; text-shadow: 0 0 3px rgba(233, 242, 196, 0.85), 0 0 9px rgba(180, 220, 150, 0.45);
   pointer-events: none;
 }
-.lettering span:last-child { margin-right: 0.5em; }
 @media (max-width: 700px) {
-  .lettering { font-size: 26px; right: 18px; }
 }

@@ -1,4 +1,4 @@
-import { Instrument_Serif, Questrial, Poppins, Yellowtail, VT323, Fredoka } from "next/font/google";
+import { Instrument_Serif, Questrial, Poppins, Yellowtail, VT323 } from "next/font/google";
 
 /*
  * Substitutos livres das fontes do MIV:
@@ -14,6 +14,5 @@ export const script = Yellowtail({ weight: "400", subsets: ["latin"], variable: 
 export const vhs = VT323({ weight: "400", subsets: ["latin"], variable: "--font-vhs", display: "swap" });
 
 // letreiro de TV dos anos 70/80 ("Cool & Calm" no cupom de cinema): arredondada e gorda
-export const retro = Fredoka({ weight: "700", subsets: ["latin"], variable: "--font-retro", display: "swap", preload: false });
 
-export const fontVariables = [title, text, sub, script, vhs, retro].map((f) => f.variable).join(" ");
+export const fontVariables = [title, text, sub, script, vhs].map((f) => f.variable).join(" ");

@@ -28,14 +28,9 @@ export default function Services({ t }: { t: Dict }) {
                 <article className={`${s.coupon} ${s[sv.card]}`} aria-labelledby={`ad-${sv.id}`}>
                   <div className={s.photo}>
                     <Image src={sv.image} alt="" fill sizes="(max-width: 1100px) 280px, 22vw" />
+                    {/* serviço carro-chefe: frase acesa no visor da câmera da foto, como mostrador de filmadora */}
+                    {sv.featured && <span className={s.screen} aria-hidden="true">{t.services.featured}</span>}
                   </div>
-                  {/* letreiro "Cool & Calm" do serviço carro-chefe, como vinheta de TV dos anos 70/80 */}
-                  {sv.featured && (
-                    <span className={s.lettering} aria-hidden="true">
-                      <span>{t.services.featured.split(" & ")[0]} &amp;</span>
-                      <span>{t.services.featured.split(" & ")[1] ?? ""}</span>
-                    </span>
-                  )}
                   <h3 id={`ad-${sv.id}`} className={s.title}>{it[sv.id].title}</h3>
                   <p className={s.line}>{it[sv.id].line}</p>
                   <a className={`pill ${pillFor[sv.card]} ${s.cta}`} href={quoteHref(`${it[sv.id].cta}: ${it[sv.id].title.replace(/\.$/, "")}`)}>{it[sv.id].cta}</a>

@@ -68,7 +68,7 @@
 
 /* [dez/2026] Produção cinematográfica em destaque (o forte da empresa, pedido do Nani):
    cupom mais largo, foto mais aberta, título maior e um selo de carimbo */
-/* fundo do cupom em destaque: grade de TV antiga em azul com linhas claras, brilho amarelo atrás do cupom e duas estrelas */
+/* fundo do cupom em destaque: grade de TV antiga em azul com linhas claras, brilho amarelo atrás do cupom e dois mini coqueiros */
 .featured {
   position: relative; z-index: 1; padding: clamp(16px, 1.5vw, 22px);
   background:
@@ -77,12 +77,13 @@
     radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--blue) 70%, var(--white)) 0%, #3f7f95 100%);
 }
 .featured .coupon { box-shadow: 0 0 0 1.5px var(--black), 0 0 22px 6px color-mix(in srgb, var(--yellow) 85%, transparent), 0 0 60px 10px color-mix(in srgb, var(--pink) 45%, transparent); }
+/* mini coqueiros nos cantos (antes estrelas) */
 .featured::before, .featured::after {
-  content: "★"; position: absolute; z-index: 2; pointer-events: none; color: var(--white);
-  -webkit-text-stroke: 1.2px var(--black); paint-order: stroke fill; line-height: 1;
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 50'%3E%3Cg fill='%23F4F0E4' stroke='%231C1A17' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M17 48 L21.5 48 C22.5 38 22.5 28 24.5 18.5 L21.5 18 C19.5 27 18 37 17 48Z'/%3E%3Cpath d='M22 17 C16 11 9 11 2 17 C9 13.5 15 14.5 22 18.5Z'/%3E%3Cpath d='M22 17 C19 9 13 4.5 6 4.5 C13 8 18 12 22 17Z'/%3E%3Cpath d='M23 17 C26 9 32 4.5 39 5.5 C32 9 27 12.5 23 17Z'/%3E%3Cpath d='M23 17 C29 12 35 12.5 40 19 C34.5 15.5 29 15.5 23 18.5Z'/%3E%3Cpath d='M22.5 17 C21.5 10 23 4 27.5 1 C25.5 6 24.5 11 23.5 17Z'/%3E%3C/g%3E%3Cg fill='%231C1A17'%3E%3Ccircle cx='21' cy='19.5' r='1.7'/%3E%3Ccircle cx='24.5' cy='19.8' r='1.7'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
-.featured::before { top: -6px; right: -4px; font-size: 30px; transform: rotate(12deg); }
-.featured::after { bottom: -4px; left: -6px; font-size: 22px; transform: rotate(-14deg); }
+.featured::before { top: -22px; right: -12px; width: 42px; height: 50px; transform: rotate(8deg); }
+.featured::after { bottom: -10px; left: -14px; width: 34px; height: 40px; transform: scaleX(-1) rotate(6deg); }
 /* letreiro "Cool & Calm" no canto da foto, como vinheta de TV dos anos 70/80: letra gorda e arredondada em amarelo,
    com volume rosa e contorno de tinta, um brilho leve de tubo de TV; discreto, sem etiqueta */
 .lettering {

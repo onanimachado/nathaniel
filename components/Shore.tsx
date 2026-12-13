@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { createShoreEngine, swashAt } from "./shoreEngine";
+import { createSandText } from "./sandText";
 import s from "./Shore.module.css";
 
 export { swashAt };
@@ -106,36 +107,54 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
     const ctx = cv.getContext("2d");
     if (!ctx) { cv.remove(); return; }
     const engine = createShoreEngine(screen, SCALE);
-    // página de espera: a frase entra no desenho do mar, para a água e a areia molhada mexerem nela
-    let textMask: Float32Array | null = null;
-    const buildTextMask = () => {
-      textMask = null;
-      const el = screen ? document.querySelector<HTMLElement>("[data-sand-text]") : null;
-      if (!el) return;
+    // página de espera: a frase vira areia escrita na praia (components/sandText.ts), num canvas por baixo do mar,
+    // na resolução da tela; o mar guarda onde a água passou (máscara em baixa resolução) para a areia ir se misturando
+    const textEl = screen ? document.querySelector<HTMLElement>("[data-sand-text]") : null;
+    const TS = Math.min(1.5, Math.max(1, window.devicePixelRatio || 1));
+    const tc = textEl ? document.createElement("canvas") : null;
+    if (tc) box.insertBefore(tc, cv);
+    const tctx = tc?.getContext("2d") ?? null;
+    let sand: ReturnType<typeof createSandText> | null = null;
+    const maskOf = (scale: number, w: number, h: number) => {
+      if (!textEl) return null;
       const off = document.createElement("canvas");
-      off.width = W; off.height = H;
+      off.width = w; off.height = h;
       const o = off.getContext("2d");
-      if (!o) return;
+      if (!o) return null;
       const cr = cv.getBoundingClientRect();
-      el.querySelectorAll("span").forEach((sp) => {
+      textEl.querySelectorAll("span").forEach((sp) => {
         const st = getComputedStyle(sp);
         const r = sp.getBoundingClientRect();
-        o.font = `${st.fontWeight} ${parseFloat(st.fontSize) * SCALE}px ${st.fontFamily}`;
+        o.font = `${st.fontWeight} ${parseFloat(st.fontSize) * scale}px ${st.fontFamily}`;
         o.textAlign = "center";
         o.textBaseline = "alphabetic";
         // mesmo espaçamento entre letras do CSS, para a frase desenhada cair em cima da frase da página
         const ls = parseFloat(st.letterSpacing);
-        if ("letterSpacing" in o) (o as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${(isNaN(ls) ? 0 : ls) * SCALE}px`;
+        if ("letterSpacing" in o) (o as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${(isNaN(ls) ? 0 : ls) * scale}px`;
         const m = o.measureText(sp.textContent ?? "");
         const asc = m.fontBoundingBoxAscent ?? m.actualBoundingBoxAscent;
         const desc = m.fontBoundingBoxDescent ?? m.actualBoundingBoxDescent;
-        const base = (r.top - cr.top) * SCALE + (r.height * SCALE - (asc + desc)) / 2 + asc;
+        const base = (r.top - cr.top) * scale + (r.height * scale - (asc + desc)) / 2 + asc;
         o.fillStyle = "#000";
-        o.fillText(sp.textContent ?? "", (r.left - cr.left + r.width / 2) * SCALE, base);
+        o.fillText(sp.textContent ?? "", (r.left - cr.left + r.width / 2) * scale, base);
       });
-      const px = o.getImageData(0, 0, W, H).data;
-      textMask = new Float32Array(W * H);
-      for (let i = 0; i < textMask.length; i++) textMask[i] = px[i * 4 + 3] / 255;
+      const px = o.getImageData(0, 0, w, h).data;
+      const mask = new Float32Array(w * h);
+      for (let i = 0; i < mask.length; i++) mask[i] = px[i * 4 + 3] / 255;
+      return mask;
+    };
+    const paintSand = () => { if (sand && tctx) sand.render(tctx, (x, y) => engine.mixAt(x * SCALE, y * SCALE)); };
+    const buildText = () => {
+      if (!textEl || !tc || !tctx) return;
+      engine.setTextMask(maskOf(SCALE, W, H));
+      const r = cv.getBoundingClientRect();
+      const tw = Math.max(1, Math.round(r.width * TS)), th = Math.max(1, Math.round(r.height * TS));
+      tc.width = tw; tc.height = th;
+      const m = maskOf(TS, tw, th);
+      sand = m ? createSandText(m, tw, th, TS) : null;
+      paintSand();
+      // a frase da página fica só para leitores de tela e para quem está sem JavaScript
+      if (sand) textEl.style.color = "transparent";
     };
     const resize = () => {
       const m = measure();
@@ -143,12 +162,11 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
       W = m.w; H = m.h;
       cv.width = W; cv.height = H;
       engine.setSize(W, H, m.nav);
-      buildTextMask();
-      engine.setTextMask(textMask);
+      buildText();
     };
     const paint = (t: number) => { const st = pageState(); ctx.putImageData(engine.draw(t, st.scroll, st.ground), 0, 0); };
 
-    let raf = 0, last = 0, fps = 24, slow = 0;
+    let raf = 0, last = 0, fps = 24, slow = 0, lastSand = 0;
     // aparelho lento (desenho passando de 10 ms): a onda passa a 12 quadros por segundo
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
@@ -157,10 +175,12 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
       const a = performance.now();
       paint(now / 1000);
       if (performance.now() - a > 10 && ++slow > 20) fps = 12;
+      // a areia da frase se mistura devagar: redesenha algumas vezes por segundo
+      if (sand && now - lastSand > 300) { lastSand = now; paintSand(); }
     };
     resize();
     // a frase usa a fonte do site: refaz a máscara quando a fonte terminar de carregar
-    if (screen) document.fonts.ready.then(() => { buildTextMask(); engine.setTextMask(textMask); });
+    if (screen) document.fonts.ready.then(buildText);
     paint(tStill);
     // tela cheia no celular: a barra do navegador aparecendo e sumindo muda só a altura; não redesenha por isso
     let lastW = window.innerWidth;
@@ -178,6 +198,8 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       cv.remove();
+      tc?.remove();
+      if (textEl) textEl.style.color = "";
     };
   }, [variant]);
 

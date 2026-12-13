@@ -51,7 +51,31 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
       img = new ImageData(W, H);
       wet = new Float32Array(W);
     };
-    const setTextMask = (m: Float32Array | null) => { textMask = m; };
+    // a frase vai se desmanchando com a água, aos poucos (pedido do Nani, dez/2026): cada pixel guarda quanto tempo
+    // ficou embaixo d'água (erosão) e some quando passa do seu limite, que varia em grãos e pedaços (ruído),
+    // então a letra se desfaz em migalhas, como escrita na areia. Recomeça inteira a cada visita.
+    let ero = new Float32Array(0), thr = new Float32Array(0), cov = new Float32Array(0);
+    let tx0 = 0, tx1 = 0, ty0 = 0, ty1 = -1, lastT = -1;
+    const ERODE_RATE = 1 / 30; // por segundo embaixo d'água: os primeiros pedaços somem em ~20 s, quase tudo em ~3 a 4 min
+    const setTextMask = (m: Float32Array | null) => {
+      textMask = m; lastT = -1;
+      if (!m) { ty1 = -1; return; }
+      ero = new Float32Array(W * H); thr = new Float32Array(W * H); cov = new Float32Array(W * H);
+      tx0 = W; tx1 = -1; ty0 = H; ty1 = -1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        // contorno um pouco mais largo que a letra (cobre o serrilhado da frase da página quando ela some)
+        let c = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const v = textAt(x + dx, y + dy); if (v > c) c = v; }
+        cov[i] = Math.min(1, c * 2);
+        if (cov[i] > 0) { if (x < tx0) tx0 = x; if (x > tx1) tx1 = x; if (y < ty0) ty0 = y; if (y > ty1) ty1 = y; }
+        const X = x / SCALE, Y = y / SCALE;
+        const n = T(X * 0.45 + 200, Y * 0.45 + 70) * 0.6 + T(X * 2.6 + 13, Y * 2.6) * 0.4;
+        thr[i] = Math.max(0.08, (n - 0.25) / 0.5);
+      }
+    };
+    // quanto da letra já se desfez neste pixel (0 inteira, 1 sumiu)
+    const goneAt = (i: number) => { const e = (ero[i] - thr[i]) / 0.18; return e <= 0 ? 0 : e >= 1 ? 1 : e; };
 
     // água funda, turquesa, rasa e transparente; espuma; areia molhada
     const deep = [23, 92, 116], mid = [63, 172, 186], shallow = [150, 214, 210], foam = [247, 246, 238], wetSand = [150, 118, 70];
@@ -60,6 +84,7 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
       const d = img.data;
       const d32 = new Uint32Array(d.buffer, d.byteOffset, d.length >> 2); // pixels RGBA (little-endian)
       const swash = swashAt(t);
+      const dt = lastT < 0 ? 0 : Math.max(0, Math.min(0.12, t - lastT)); lastT = t;
       d.fill(0);
             // tudo em pixels de tela (P), não em proporção da faixa: a beirinha é pequena, mas a oscilação precisa de amplitude
       const P = SCALE;
@@ -70,6 +95,16 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
       const sp = screen ? 1 : 1.7; // velocidade das línguas e da beira no cabeçalho
       const retreating = Math.sin((t / 6) * Math.PI * 2) < 0;
       const drift = t * 9;
+      // areia seca por cima do pedaço da frase que a água já levou (a frase da página fica embaixo do canvas),
+      // com uma mancha rosa bem fraquinha onde a tinta se dissolveu
+      let cr = 0, cg = 0, cb = 0, ca = 0;
+      const coverText = (x: number, y: number) => {
+        const i = y * W + x, gone = goneAt(i);
+        ca = gone * cov[i];
+        if (ca <= 0) { ca = 0; return; }
+        const gc = sandAt(y, x / SCALE, y / SCALE), st = 0.1 * textAt(x, y);
+        cr = lerp(gc[0], pinkWet[0], st); cg = lerp(gc[1], pinkWet[1], st); cb = lerp(gc[2], pinkWet[2], st);
+      };
       // 1ª passada, por coluna: a beira, a renda e a crista de cada coluna
       if (cEdge.length !== W) { cEdge = new Float32Array(W); cRim = new Float32Array(W); cLace = new Float32Array(W); cOff = new Float32Array(W); cWdt = new Float32Array(W); cCrestEnd = new Float32Array(W); cYEnd = new Int32Array(W); }
       let maxY = 0;
@@ -150,7 +185,9 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
               // embaixo da água: a frase aparece pela água, tremendo com a refração, mais apagada quanto mais fundo
               const dx = (ripple - 0.5) * 9 * P, dy = (T(X * 0.7 - drift, (y / SCALE) * 1.9 + t * 11) - 0.5) * 7 * P;
               const gc = sandAt(y, X, y / SCALE);
-              const m = textAt(x + dx, y + dy) * (1 - depth * 0.7);
+              const pi = y * W + x;
+              ero[pi] += dt * ERODE_RATE * (0.6 + depth);
+              const m = textAt(x + dx, y + dy) * (1 - depth * 0.7) * (1 - goneAt(pi));
               const base = [lerp(gc[0], pinkWet[0], m), lerp(gc[1], pinkWet[1], m), lerp(gc[2], pinkWet[2], m)];
               r = lerp(base[0], r, a); g = lerp(base[1], g, a); b = lerp(base[2], b, a); a = 1;
             }
@@ -161,10 +198,13 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
               const k = Math.min(1, w / (P * 14));
               const gc = sandAt(y, X, y / SCALE);
               const soakT = Math.min(1, w / (P * 40));
-              const m = textAt(x, y) * (1 - 0.3 * soakT);
+              const m = textAt(x, y) * (1 - 0.3 * soakT) * (1 - goneAt(y * W + x));
               const pc = [lerp(pink[0], pinkWet[0], soakT), lerp(pink[1], pinkWet[1], soakT), lerp(pink[2], pinkWet[2], soakT)];
               r = lerp(lerp(gc[0], wetSand[0], 0.3), pc[0], m); g = lerp(lerp(gc[1], wetSand[1], 0.3), pc[1], m); b = lerp(lerp(gc[2], wetSand[2], 0.3), pc[2], m);
               a = k;
+            } else if (textMask && cov[y * W + x] > 0) {
+              coverText(x, y);
+              r = cr; g = cg; b = cb; a = ca;
             } else if (w > 0) {
               a = Math.min(1, w / (P * 14)) * (screen ? 0.3 : 0.5) * ground;
               r = wetSand[0]; g = wetSand[1]; b = wetSand[2];
@@ -183,6 +223,13 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
           const B = b < 0 ? 0 : b > 255 ? 255 : (b + 0.5) | 0, A = a <= 0 ? 0 : a >= 1 ? 255 : (a * 255 + 0.5) | 0;
           d32[i >> 2] = (A << 24) | (B << 16) | (G << 8) | R;
         }
+      }
+      // frase fora do alcance da água neste quadro: só a areia por cima do que já se desfez
+      if (textMask) for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) {
+        if (y < cYEnd[x] || cov[y * W + x] <= 0) continue;
+        coverText(x, y);
+        if (ca <= 0) continue;
+        d32[y * W + x] = (((ca * 255 + 0.5) | 0) << 24) | (((cb + 0.5) | 0) << 16) | (((cg + 0.5) | 0) << 8) | ((cr + 0.5) | 0);
       }
       return img;
     };

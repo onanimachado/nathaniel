@@ -4,6 +4,7 @@ import { fontVariables } from "../fonts";
 import { getDict, isLocale, localeInfo, locales, pathFor } from "@/lib/i18n";
 import { showSoon } from "@/lib/soon";
 import "../globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 export const dynamicParams = false;
 
@@ -45,7 +46,11 @@ export default async function RootLayout({
   if (!isLocale(lang)) notFound();
   return (
     <html lang={localeInfo[lang].htmlLang} className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* contagem de visitas (Vercel Analytics, sem cookies): aba Analytics do projeto na Vercel */}
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -8,7 +8,12 @@
  */
 type MixAt = (cssX: number, cssY: number) => number;
 
-export function createSandText(mask: Float32Array, w: number, h: number, TS: number) {
+/* tone "sand": letra cavada na própria areia da praia, sem rosa (sulco mais escuro e úmido, borda de areia
+   amontoada mais clara em volta); "pink": letra de areia rosada em relevo. */
+export type SandTone = "sand" | "pink";
+
+export function createSandText(mask: Float32Array, w: number, h: number, TS: number, tone: SandTone = "sand") {
+  const dug = tone === "sand";
   // área da frase (com folga para os grãos que escorregam)
   let x0 = w, x1 = -1, y0 = h, y1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (mask[y * w + x] > 0.02) {
@@ -75,15 +80,26 @@ export function createSandText(mask: Float32Array, w: number, h: number, TS: num
         // borda de grão: irregular, e mais espalhada quanto mais misturada
         const v = core * (1 - 0.45 * m) + spread * 0.55 * m + (g - 0.5) * (0.32 + 0.4 * m);
         let a = (v - 0.42) / 0.14; a = a < 0 ? 0 : a > 1 ? 1 : a;
-        // grãos rosa soltos em volta da letra
+        // grãos da letra soltos em volta dela
         if (a < 1 && g2[i] < spread * (0.18 + 0.7 * m)) a = Math.max(a, 0.85);
-        if (a <= 0) { d32[i] = 0; continue; }
-        // cor: areia rosa granulada; grãos bege entrando na letra conforme mistura
-        let r = pink[0] + (sand[0] - pink[0]) * 0.55 * m, gg = pink[1] + (sand[1] - pink[1]) * 0.55 * m, b = pink[2] + (sand[2] - pink[2]) * 0.55 * m;
+        if (a <= 0) {
+          // letra cavada: a areia tirada do sulco fica amontoada em volta, um pouco mais clara
+          const ring = dug ? spread * (1 - core) * 1.7 * (1 - 0.6 * m) : 0;
+          if (ring > 0.06) {
+            const sh = (g - 0.5) * 30 + 16;
+            const R = Math.min(255, sand[0] + sh) | 0, G = Math.min(255, sand[1] + sh) | 0, B = Math.min(255, sand[2] + sh) | 0;
+            d32[i] = ((Math.min(0.75, ring) * 255) << 24) | (B << 16) | (G << 8) | R;
+          } else d32[i] = 0;
+          continue;
+        }
+        // cor: areia da letra granulada; grãos da praia entrando na letra conforme mistura
+        const ink = dug ? [sand[0] * 0.8, sand[1] * 0.76, sand[2] * 0.7] : pink;
+        let r = ink[0] + (sand[0] - ink[0]) * 0.55 * m, gg = ink[1] + (sand[1] - ink[1]) * 0.55 * m, b = ink[2] + (sand[2] - ink[2]) * 0.55 * m;
         if (g3[i] < 0.12 + 0.35 * m) { const k = 0.6 + 0.4 * m; r += (sand[0] - r) * k; gg += (sand[1] - gg) * k; b += (sand[2] - b) * k; }
         const shade = (g - 0.5) * 34 + (g2[i] > 0.97 ? 38 : 0) - (g3[i] > 0.93 ? 30 : 0);
         // relevo: luz de cima à esquerda, sombra embaixo à direita (some aos poucos com a mistura)
-        const rel = (at(soft, sx - o, sy - o) - at(soft, sx + o, sy + o)) * 46 * (1 - 0.8 * m);
+        // (letra cavada: ao contrário, a borda de cima fica na sombra e a de baixo pega luz)
+        const rel = (at(soft, sx - o, sy - o) - at(soft, sx + o, sy + o)) * (dug ? -70 : 46) * (1 - 0.8 * m);
         r += shade + rel; gg += shade + rel; b += shade + rel;
         const R = r < 0 ? 0 : r > 255 ? 255 : r | 0, G = gg < 0 ? 0 : gg > 255 ? 255 : gg | 0, B = b < 0 ? 0 : b > 255 ? 255 : b | 0;
         d32[i] = (((a * 255) | 0) << 24) | (B << 16) | (G << 8) | R;

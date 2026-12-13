@@ -151,7 +151,7 @@ export default function Shore({ variant = "header" }: { variant?: "header" | "sc
       const tw = Math.max(1, Math.round(r.width * TS)), th = Math.max(1, Math.round(r.height * TS));
       tc.width = tw; tc.height = th;
       const m = maskOf(TS, tw, th);
-      sand = m ? createSandText(m, tw, th, TS) : null;
+      sand = m ? createSandText(m, tw, th, TS, "sand") : null; // "sand": cavada na areia, sem rosa (pedido do Nani)
       paintSand();
       // a frase da página fica só para leitores de tela e para quem está sem JavaScript
       if (sand) textEl.style.color = "transparent";

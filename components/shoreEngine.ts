@@ -56,7 +56,7 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
     // então a letra se desfaz em migalhas, como escrita na areia. Recomeça inteira a cada visita.
     let ero = new Float32Array(0), thr = new Float32Array(0), cov = new Float32Array(0);
     let tx0 = 0, tx1 = 0, ty0 = 0, ty1 = -1, lastT = -1;
-    const ERODE_RATE = 1 / 30; // por segundo embaixo d'água: os primeiros pedaços somem em ~20 s, quase tudo em ~3 a 4 min
+    const ERODE_RATE = 1 / 30; // por segundo embaixo d'água: começa a desbotar em ~20 s e chega ao máximo em ~3 a 4 min
     const setTextMask = (m: Float32Array | null) => {
       textMask = m; lastT = -1;
       if (!m) { ty1 = -1; return; }
@@ -75,7 +75,14 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
       }
     };
     // quanto da letra já se desfez neste pixel (0 inteira, 1 sumiu)
-    const goneAt = (i: number) => { const e = (ero[i] - thr[i]) / 0.18; return e <= 0 ? 0 : e >= 1 ? 1 : e; };
+    // nunca some de todo (pedido do Nani: sempre dá para ler, só vai se integrando na areia): a maior parte da letra
+    // desbota até ~45%, e só migalhas soltas (os pontos de limite mais baixo) vão quase até o fim
+    const goneAt = (i: number) => {
+      const e = (ero[i] - thr[i]) / 0.18;
+      if (e <= 0) return 0;
+      const crumb = (0.35 - thr[i]) / 0.2, cap = 0.45 + 0.4 * (crumb <= 0 ? 0 : crumb >= 1 ? 1 : crumb);
+      return (e >= 1 ? 1 : e) * cap;
+    };
 
     // água funda, turquesa, rasa e transparente; espuma; areia molhada
     const deep = [23, 92, 116], mid = [63, 172, 186], shallow = [150, 214, 210], foam = [247, 246, 238], wetSand = [150, 118, 70];

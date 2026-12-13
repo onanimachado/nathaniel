@@ -56,7 +56,7 @@ export function createShoreEngine(screen: boolean, SCALE: number) {
     // então a letra se desfaz em migalhas, como escrita na areia. Recomeça inteira a cada visita.
     let ero = new Float32Array(0), thr = new Float32Array(0), cov = new Float32Array(0);
     let tx0 = 0, tx1 = 0, ty0 = 0, ty1 = -1, lastT = -1;
-    const ERODE_RATE = 1 / 30; // por segundo embaixo d'água: começa a desbotar em ~20 s e chega ao máximo em ~3 a 4 min
+    const ERODE_RATE = 1 / 10; // por segundo embaixo d'água: começa a desbotar em ~5 s e chega ao máximo em ~1 min (pedido do Nani: ninguém fica muito tempo na página)
     const setTextMask = (m: Float32Array | null) => {
       textMask = m; lastT = -1;
       if (!m) { ty1 = -1; return; }

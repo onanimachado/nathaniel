@@ -27,9 +27,8 @@ export default function Services({ t }: { t: Dict }) {
               <li className={`${s.cell} ${sv.featured ? s.featured : ""}`} key={sv.id}>
                 <article className={`${s.coupon} ${s[sv.card]}`} aria-labelledby={`ad-${sv.id}`}>
                   <div className={s.photo}>
-                    <Image src={sv.image} alt="" fill sizes="(max-width: 1100px) 280px, 22vw" />
-                    {/* frase curta de cada serviço, cada uma num letreiro de TV/disco dos anos 70/80 diferente */}
-                    <span className={`${s.stamp} ${s[`stamp_${sv.id}`]}`} data-text={t.services.stamps[sv.id]} aria-hidden="true">{t.services.stamps[sv.id]}</span>
+                    {/* pôster do serviço feito pelo designer: a frase (services.stamps) já vem na arte e vira o texto alternativo */}
+                    <Image src={sv.image} alt={t.services.stamps[sv.id]} fill sizes="(max-width: 1100px) 280px, 22vw" />
                   </div>
                   <h3 id={`ad-${sv.id}`} className={s.title}>{it[sv.id].title}</h3>
                   <p className={s.line}>{it[sv.id].line}</p>

@@ -55,7 +55,7 @@ export default function Hero({ t }: { t: Dict }) {
       <h1 id="hero-title" className="sr-only">{t.hero.title}</h1>
       <div className={s.center} data-parallax="40">
         <div className={s.logo} ref={logo}>
-          <Image src="/brand/logo-azul.svg" alt={t.hero.title} width={1256} height={1226} priority />
+          <Image src="/brand/logo-rosa.svg" alt={t.hero.title} width={1256} height={1226} priority />
         </div>
       </div>
     </section>

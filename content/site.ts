@@ -42,10 +42,10 @@ export const figs = [
 // Agenda da "Previsão do tempo" [nov/2026], programação 2027 enviada pelo Nani (só o mês) (texto da data em
 // guide.items.<n>.date). "href": link para assistir ou comprar ingresso; enquanto for null, o botão mostra "Em breve".
 export const works = [
-  { date: "2027-02", pill: "blue", href: null as string | null },   // Muito Bala Sessions: Zaka (assistir)
-  { date: "2027-03", pill: "white", href: null as string | null },  // Lucas Stegmann: Direção Criativa e Marca (ingresso)
-  { date: "2027-05", pill: "yellow", href: null as string | null }, // Summit Muito Bala: 100% Audiovisual (ingresso)
-  { date: "2027-07", pill: "blue", href: null as string | null },   // Muito Bala Festival: Bandas Locais (ingresso)
+  { date: "2027-02", pill: "blue", href: null as string | null },   // Muito Bala Sessions com Zaka (assistir)
+  { date: "2027-03", pill: "white", href: null as string | null },  // Workshop Muito Bala com Lucas Stegmann (ingresso)
+  { date: "2027-05", pill: "yellow", href: null as string | null }, // Um Summit Muito Bala (ingresso)
+  { date: "2027-07", pill: "blue", href: null as string | null },   // Creative House Session (ingresso)
 ];
 
 /*

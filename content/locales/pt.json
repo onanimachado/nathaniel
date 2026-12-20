@@ -72,7 +72,12 @@
     "titleLine1": "Welcome To the",
     "titleLine2": "Groovy Beach.",
     "intro": "Cinema, foto, música e design debaixo do mesmo teto. A gente entrega o projeto inteiro, do primeiro rabisco ao último corte. Escolha o seu cupom.",
-    "stamps": { "video": "Your Paradise", "foto": "Strike a Pose", "musica": "Cool & Calm", "design": "Good Taste" },
+    "stamps": {
+      "video": "Your Paradise",
+      "foto": "Strike a Pose",
+      "musica": "Cool & Calm",
+      "design": "Good Taste"
+    },
     "hint": "✂ recorte e guarde",
     "items": {
       "design": {
@@ -136,26 +141,24 @@
     "items": [
       {
         "title": "Muito Bala Sessions",
-        "meta": "Zaka",
-        "date": "FEV 27",
+        "meta": "com Zaka",
+        "date": "FEV",
         "cta": "Assistir"
       },
       {
-        "title": "Lucas Stegmann",
-        "meta": "Direção Criativa e Marca",
-        "date": "MAR 27",
+        "title": "Workshop Muito Bala",
+        "meta": "com Lucas Stegmann, direção e construção de marca",
+        "date": "MAR",
         "cta": "Comprar ingresso"
       },
       {
-        "title": "Summit Muito Bala",
-        "meta": "100% Audiovisual",
-        "date": "MAI 27",
+        "title": "Um Summit Muito Bala",
+        "date": "MAI",
         "cta": "Comprar ingresso"
       },
       {
-        "title": "Muito Bala Festival",
-        "meta": "Bandas Locais",
-        "date": "JUL 27",
+        "title": "Creative House Session",
+        "date": "JUL",
         "cta": "Comprar ingresso"
       }
     ],

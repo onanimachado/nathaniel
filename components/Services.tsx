@@ -18,7 +18,7 @@ export default function Services({ t }: { t: Dict }) {
     <section className={s.services} data-bg="white" id="servicos" aria-labelledby="units-title">
       <div className="wrap">
         <div className={`head2 ${s.head}`}>
-          <h2 className="serif" id="units-title">{t.services.titleLine1}<br />{t.services.titleLine2}</h2>
+          <h2 className="serif" id="units-title">{t.services.titleLine1} {t.services.titleLine2}</h2>
         </div>
         <div className={s.sheet}>
           <span className={s.scissors} aria-hidden="true">✂</span>
